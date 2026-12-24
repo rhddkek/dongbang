@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>발열 재기</title>
+<style>body{margin:0;background:#14100c;color:#f0e6d2;font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}main{padding:24px;max-width:420px}h1{font-size:22px;margin:0 0 8px}button{width:100%;padding:16px;font-size:18px;font-weight:700;border:0;border-radius:10px;background:#d9a441;color:#1a120c;margin-top:16px}p{margin:8px 0;color:#cbbd9f}</style></head>
+<body><main><h1>휴대폰에서 직접 재기</h1><p>화면 한 장을 그리는 데 얼마나 걸리는지, 어느 층이 무거운지 잽니다. 1~2분 걸립니다.</p><p>휴대폰을 <b>가로로</b> 돌리고, 저전력 모드는 꺼 주세요. 재는 동안 화면을 만지지 마세요.</p><p>저장된 캐릭터와 로그인은 건드리지 않습니다.</p><button id="go">재기 시작</button><p id="m"></p></main>
+<script>
+(function () {
+  var say = function (s) { var e = document.getElementById('m'); if (e) e.textContent = s; };
+  /* 저장 막기: 이 페이지에서 도는 게임은 가짜 저장소만 본다 (화면 설정 네 가지만 읽어 온다) */
+  function guard() {
+    var real = null, mem = {}, keep = ['dbj_gfx535', 'dbj_light549', 'dbj_pwr843', 'dbj_view']; try { real = window.localStorage; keep.forEach(function (k) { var v = real.getItem(k); if (v != null) mem[k] = v; }); } catch (e) { }
+    var mk = function (m) { return { getItem: function (k) { return Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; }, clear: function () { for (var k in m) delete m[k]; }, key: function (i) { return Object.keys(m)[i] || null; }, get length() { return Object.keys(m).length; } }; };
+    var A = mk(mem), B = mk({});
+    Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return A; } }); Object.defineProperty(window, 'sessionStorage', { configurable: true, get: function () { return B; } });
+    var P = window.Storage && Storage.prototype; if (P) { P.setItem = function () { }; P.removeItem = function () { }; P.clear = function () { }; }
+    if (window.localStorage !== A) throw new Error('저장 막기 실패');
+    var f = window.fetch.bind(window); window.fetch = function (u, o) { var s = String(u && u.url || u); try { if (new URL(s, location.href).origin !== location.origin || (o && o.method && !/^(GET|HEAD)$/i.test(o.method))) return Promise.reject(new Error('막음')); } catch (e) { return Promise.reject(e); } return f(u, o); };
+    try { navigator.sendBeacon = function () { return false; }; } catch (e) { } try { if (navigator.serviceWorker) navigator.serviceWorker.register = function () { return Promise.reject(new Error('막음')); }; } catch (e) { }
+  }
+  document.getElementById('go').onclick = function () {
+    this.disabled = true; say('게임을 받는 중…');
+    Promise.all([fetch('index.html', { cache: 'no-store' }).then(function (r) { return r.text(); }), fetch('heat.js', { cache: 'no-store' }).then(function (r) { return r.text(); })]).then(function (a) {
+      try { guard(); } catch (e) { say('이 기기에서는 안전하게 잴 수 없어 멈췄습니다. (' + e.message + ')'); return; }
+      window.__HEAT = a[1]; document.open(); document.write(a[0]); document.close();
+      var s = document.createElement('script'); s.textContent = window.__HEAT; (document.body || document.documentElement).appendChild(s);
+    }, function (e) { say('받지 못했습니다: ' + e.message); });
+  };
+})();
+</script></body></html>
