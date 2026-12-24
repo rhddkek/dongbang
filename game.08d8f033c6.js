@@ -428,7 +428,7 @@ const NPC_LOOK = {
   ronin:    { skin: '#e0b894', cloth: '#4a4a55', pants: '#2e2e36', hair: '#101010', hs: 'topknot', f: ['katana'] }
 };
 
-/* NPC kinds: chief shop premium smith invest gamble tavern station property guide boat roamer healer */
+/* NPC kinds: chief shop premium smith invest tale tavern station property guide boat roamer healer */
 const NPCS = {
   /* \uccad\uc6d4\ucd0c */
   chief:   { n: '\ud55c\ubc31\uc218', role: '\ucd0c\uc7a5', kind: 'chief', look: 'elder', line: '\uccad\uc6d4\ucd0c\uc5d0 \uc628 \uac83\uc744 \ud658\uc601\ud558\ub124. \uc694\uc998 \uc0ac\ub0e5\ud130 \uc9d0\uc2b9\ub4e4\uc774 \uc608\uc0ac\ub86d\uc9c0 \uc54a\uc544.' },
@@ -440,7 +440,7 @@ const NPCS = {
   premiumM:{ n: '\ubc31\uae08\uc21c', role: '\uba85\ud488\uc0c1\uc810', kind: 'premium', look: 'merchantF', line: '\uc601\uc6c5 \ub4f1\uae09 \uc774\uc0c1\ub9cc \ucde8\uae09\ud569\ub2c8\ub2e4. \uac12\uc740 \uc880 \ub098\uac00\uc9c0\uc694.' },
   smithM:  { n: '\ub300\uc7a5\uc7a5\uc774 \uae38\ub3d9', role: '\ub300\uc7a5\uac04', kind: 'smith', look: 'smith', line: '\uac15\ud654\ub4e0 \uc81c\uc791\uc774\ub4e0 \ub9e1\uaca8\ub9cc \uc8fc\uc2dc\uc624.' },
   investM: { n: '\ud5c8\ub300\ubc15', role: '\ud22c\uc790\uc18c', kind: 'invest', look: 'merchantM', line: '\ub3c8\uc774 \ub3c8\uc744 \ubc88\ub2e4! \uc0c1\ub2e8\uc5d0 \ud22c\uc790\ud574 \ubcf4\uaca0\uc18c?' },
-  gambleM: { n: '\uacfd\uc8fc\uc0ac\uc704', role: '\ub180\uc774\ud310', kind: 'gamble', look: 'merchantM', line: '\ud640\uc774\ub0d0 \uc9dd\uc774\ub0d0, \uc6b4\uc744 \uc2dc\ud5d8\ud574 \ubcf4\uc2dc\uac8c!' },
+  taleM: { n: '\uacfd\uc7ac\ub2f4', role: '\uc774\uc57c\uae30\uafbc', kind: 'tale', look: 'merchantM', line: '\uc549\uc73c\uc2dc\uac8c. \ud314\ub3c4 \uad6c\uacbd\uac70\ub9ac \uc774\uc57c\uae30 \ud558\ub098 \ud574 \uc90c\uc138.' },
   tavernM: { n: '\uc8fc\ubaa8 \uc1a1\uc774', role: '\uc8fc\ub9c9', kind: 'tavern', look: 'tavern', line: '\ub3d9\ub8cc\uac00 \ud544\uc694\ud558\uba74 \uc5ec\uae30\uc11c \uad6c\ud558\uc2dc\uc624. \uad6d\ubc25\ub3c4 \uc788\uace0.' },
   stationM:{ n: '\uc5ed\ucc38\uc9c0\uae30 \ubc15\uc5ed', role: '\uc5ed\ucc38', kind: 'station', look: 'guard', line: '\ub9d0\uc744 \ube4c\ub824\uc8fc\uaca0\uc18c. \uac00\ubcf8 \ub3c4\uc2dc\ub77c\uba74 \uc5b4\ub514\ub4e0 \ubaa8\uc154\ub2e4 \ub4dc\ub9ac\uc9c0.' },
   /* \ud55c\uad6d \ub3c4\uc2dc \uacf5\ud1b5 \uc5ed\ud560 (\ub3c4\uc2dc\ubcc4\ub85c \ubcf5\uc81c) */
@@ -506,7 +506,7 @@ const ROAMERS = [
 const MAPS = {
   /* \uccad\uc6d4 */
   buyeo: { n: '\uccad\uc6d4\ucd0c', kind: 'town', theme: 'town', w: 46, h: 38, safe: 1, region: 'buyeo', roamers: 1,
-    npcs: ['chief', 'weaponM', 'armorM', 'accM', 'potionM', 'generalM', 'premiumM', 'smithM', 'investM', 'gambleM', 'tavernM', 'stationM'] },
+    npcs: ['chief', 'weaponM', 'armorM', 'accM', 'potionM', 'generalM', 'premiumM', 'smithM', 'investM', 'taleM', 'tavernM', 'stationM'] },
   buyeo_s: { n: '\uccad\uc6d4 \ub0a8\ucabd \ub4e4\ud310', kind: 'field', theme: 'grass', w: 52, h: 42, lv: [1, 3], count: 18,
     spawns: [{ m: 'rabbit', w: 5 }, { m: 'squirrel', w: 4 }] },
   bamboo: { n: '\ub300\ub098\ubb34\uc232', kind: 'field', theme: 'bamboo', w: 52, h: 42, lv: [8, 12], count: 20,
@@ -631,6 +631,17 @@ const RECIPES = [
   { id: 'redBoarPlate', gold: 600, need: { crimsonTusk: 5, boarHide: 3 } },
   { id: 'tigerKingCoat', gold: 1500, need: { blackTigerPelt: 5, tigerBone: 3 } },
   { id: 'ghostBoneCharm', gold: 1100, need: { boneToken: 3, ghostDust: 3, spiritEmber: 3 } }
+];
+/* \uc774\uc57c\uae30\uafbc \uacfd\uc7ac\ub2f4\uc774 \ub4e4\ub824\uc8fc\ub294 \uba85\uc18c \ubcfc\uac70\ub9ac */
+const TALES = [
+  '\ud55c\uc591 \uadfc\uc815\uc804 \uc55e\ub9c8\ub2f9\uc5d0\ub294 \ubcbc\uc2ac \ucc28\ub840\ub97c \uc0c8\uae34 \ub3cc\uc774 \uc904\uc9c0\uc5b4 \uc130\ub2e4\ub124. \uc800\ub9c8\ub2e4 \uc81c \ub3cc \uc55e\uc5d0 \uc11c\ub294 \uac8c\uc9c0.',
+  '\uc5d0\ub3c4\uc131\uc5d0\uc11c\ub294 \uc6b0\ub9ac \uc0ac\uc2e0\uacfc \uadf8\ucabd \uc0ac\ub78c\ub4e4\uc774 \ub9c8\uc8fc \uc11c\uc11c \ub450 \ubc88\uc529 \uc74d\ud588\ub2e4\ub124. \uc55e\ub9c8\ub2f9\uc5d0 \uac00 \uad6c\uacbd\ud574 \ubcf4\uc2dc\uac8c.',
+  '\uc624\uc0ac\uce74\uc131\uc5d0\ub294 \ubb38\uc5b4 \ub3cc\uc774\ub77c\ub294 \uac8c \uc788\ub2e4\ub124. \ub3cc \ud55c \uc7a5\uc774 \uc9d1\ucc44\ub9cc \ud558\uc9c0. \uc190\uc744 \ud55c\ubc88 \ub300 \ubcf4\uc2dc\uac8c.',
+  '\uad11\uc8fc \uc11c\uc11d\ub300\ub294 \ud574 \uc9c8 \ub158\uc5d0 \uac00 \ubcf4\uc2dc\uac8c. \ub3cc\uae30\ub465\uc774 \uc218\uc815 \ubcd1\ud48d\ucc98\ub7fc \ube5b\ub09c\ub2e4\ub124.',
+  '\ubd80\uc0b0 \ud574\ub3d9\uc6a9\uad81\uc0ac\ub294 \ubc14\ub2e4\ub97c \ub9c8\uc8fc\ud55c \uc808\uc774\ub77c\ub124. \uc77c\ucd9c\uc554\uc5d0 \uc11c\uba74 \ud574\uac00 \ubb3c\uc5d0\uc11c \uc19f\uc9c0.',
+  '\uad50\ud1a0 \uae08\uac01\uc740 \ub208 \uc624\ub294 \ubc24\uc774 \uc81c\uc77c\uc774\ub77c\ub124. \uae08\ube5b \ubcbd\ub9cc \uc740\uc740\ud788 \ub0a8\uac70\ub4e0.',
+  '\uc0bf\ud3ec\ub85c \uc544\uc774\ub204 \ub9c8\uc744\uc5d0\uc120 \ud654\ub86f\uac00\uc5d0\uc11c \uc61b \ub178\ub798\ub97c \ubd80\ub978\ub2e4\ub124. \uba70\uce60 \ubc24\uc744 \uc774\uc5b4 \ubd80\ub974\uae30\ub3c4 \ud55c\ub2e4\uc9c0.',
+  '\uc6b8\uc0b0 \ubc18\uad6c\ub300 \ubc14\uc704\uc5d0\ub294 \uae00\uc790\uac00 \uc0dd\uae30\uae30\ub3c4 \uc804\uc5d0 \uc0c8\uae34 \uace0\ub798\uac00 \uc788\ub2e4\ub124. \uba87 \ub9c8\ub9ac\uc778\uc9c0 \uc138\uc5b4 \ubcf4\uc2dc\uac8c.'
 ];
 const AI_NAMES = ['\uac80\uc740\ucf69', '\ub2ec\ube5b\ubb34\uc0ac', '\ud638\ub5a1\ub9c8\ubc95\uc0ac', '\uccad\ub8e177', '\ubcf5\uc22d\uc544\ube44\uac1d', '\ud1f4\uadfc\ubb34\uc0ac', '\uc740\ube5b\uc5ec\uc6b0', '\uc300\uba39\uae08\uc9c0', '\ub0ad\ub9cc\ubc29\uc220\uac00', '\ub300\uad6c\ubb34\uc0ac', '\ubc31\ud638\ubb34\uc0ac', '\uac10\uc790\ud48d\ub958\uac1d', '\uc0c8\ubcbd\uad81\uc218', '\ucca0\uac11\ub3fc\uc9c0', '\uad6c\ub984\ubc29\uc220\uac00', '\uc7a5\ube44\uba39\uc790', '\ub9cc\ub819\uc5b8\uc81c', '\ud638\ub791\uc774\ud615\ub2d8', '\uccad\uc6d4\ub0ad\uc778', '\ubcf5\uadc0\uc720\uc800', '\ucd08\ubcf4\uc785\ub2c8\ub2e4', '\uac15\ud654\uc2e4\ud328'];
 const AI_CHATS = ['\uc624\ub298 \ud751\ud638\uc554\uad74 \ub4dc\ub78d \uc65c \uc774\ub7ec\ub0d0 \u314b\u314b', '\uccad\uc6d4 \ud638\uc218 \ucabd \ub9dd\ub839 \uc870\uc2ec\ud558\uc138\uc694.', '\uac15\ud654\ud558\ub2e4 \ub3c8 \ub2e4 \ub0a0\ub838\ub124\uc694...', '\ud639\uc2dc \ubb3c\uc57d \ub0a8\ub294 \ubd84?', '\ubc29\uae08 \uc804\uc124 \uc7a5\uc2e0\uad6c \uba39\uc5c8\uc2b5\ub2c8\ub2e4 \u3137\u3137', '\uc124\ud654 \uace0\uc6d0 \ud30c\ud2f0 \uad6c\ud569\ub2c8\ub2e4~', '\uc774 \uac80 \uc0b4 \uc0ac\ub78c \uc5c6\ub098\uc694?', '\ucd0c\uc7a5 \uc758\ub8b0 \uba3c\uc800 \ubbf8\ub294 \uac8c \ud3b8\ud574\uc694.', '\ub291\ub300\uace0\uc6d0 \ud30c\ud2f0 \uad6c\ud574\uc694', '\ub9dd\ub839\u00b7\ud574\uace8\uad74 \ub3c5\uac70\ubbf8 \uc870\uc2ec', '\uc624\ub298 \uba85\ud488\uad00 \uc7a5\uc778\ud15c \ub5b4\ub098\uc694?', '\ud751\ud638\uc554\uad74 3\uce35 \uac19\uc774 \uac00\uc2e4\ubd84', '\uac15\ud654 \ub610 \uc2e4\ud328\ud588\ub2e4...', '\ud3d0\uc131\uc7a5\uad70 \uc7a1\uc73c\ub7ec \uac11\ub2c8\ub2e4', '\ud48d\ub958\uac1d \uad6c\ud574\uc694! \ud790\ub7ec \uae09\uad6c', '\ubd80\uc0b0 \ub545\uac12 \uc65c\uc774\ub7fc \u314b\u314b', '\uc8fc\ubaa8\ud55c\ud14c \ub3d9\ub8cc \ubf51\uc558\ub294\ub370 \ud48d\ub958\uac1d \uc9f1\uc774\ub124', '\uc801\uc544\uc655 \ucc98\uc74c \uc7a1\uc558\ub2e4!!', '\ub300\uad6c \ub300\uc7a5\uac04\uc5d0\uc11c \uac15\ud654\ud558\uba74 \uc798 \ubd99\ub294\ub300\uc694', '\uc81c\uc8fc \uac10\uade4 \ub9db\uc788\ub2e4 \u314b\u314b'];
@@ -2899,7 +2910,7 @@ window.NEW_HOUSE = function (p, painter, shade, outlineCanvas, TILE, ART) {
   /* ---- door in the centre bay ---- */
   const dx0 = cols[1] + 4, dx1 = cols[2] - 1, dw = dx1 - dx0, dy0 = 42, dy1 = 72;
   P(dx0 - 1, dy0 - 1, dw + 2, dy1 - dy0 + 1, woodD);
-  const shop = kind === 'shop' || kind === 'smith' || kind === 'tavern' || kind === 'premium' || kind === 'gamble' || kind === 'healer' || kind === 'trade';   /* v352b: \uce58\ub8cc\uc18c\ub3c4 \uc8fc\uc778\uc774 \uc548\uc5d0 \uc11c\ubbc0\ub85c \ubb38\uc744 \uc5f0\ub2e4 \u00b7 v356: \uac1d\uc8fc */
+  const shop = kind === 'shop' || kind === 'smith' || kind === 'tavern' || kind === 'premium' || kind === 'tale' || kind === 'healer' || kind === 'trade';   /* v352b: \uce58\ub8cc\uc18c\ub3c4 \uc8fc\uc778\uc774 \uc548\uc5d0 \uc11c\ubbc0\ub85c \ubb38\uc744 \uc5f0\ub2e4 \u00b7 v356: \uac1d\uc8fc */
   if (shop) {
     /* open shop front: dark interior + \ubc1c curtain */
     const cur = { armor: '#2f4f86', weapon: '#7a2f2a', potion: '#3f7a52', accessory: '#6a3f86', general: '#8a6a2a' }[cat] || '#2f4f86';
@@ -3000,7 +3011,7 @@ window.NEW_JHOUSE = function (p, painter, shade, outlineCanvas, TILE, ART) {
   /* centre: noren over the shop front, or sliding shoji doors */
   const dx0 = cols[1] + 4, dx1 = cols[2] - 1, dw = dx1 - dx0;
   P(dx0 - 1, 45, dw + 2, 28, woodD);
-  const shop = ['shop', 'smith', 'tavern', 'premium', 'gamble', 'healer', 'trade'].includes(kind);
+  const shop = ['shop', 'smith', 'tavern', 'premium', 'tale', 'healer', 'trade'].includes(kind);
   if (shop) {
     P(dx0, 46, dw, 27, '#24160e'); P(dx0, 67, dw, 6, '#4a3020');
     const nw = Math.floor(dw / 3);
@@ -3032,7 +3043,7 @@ window.NEW_JHOUSE = function (p, painter, shade, outlineCanvas, TILE, ART) {
   if (p.label) { const sg = houseSign(P, shade, W, H, ART, 9, p.label, houseTradeOf(d), woodD); labelDy = sg.labelDy; labelFont = sg.font; }
   houseTrade(P, shade, houseTradeOf(d), { lc: Math.round((cols[0] + 3 + cols[1]) / 2), rc: Math.round((cols[2] + 3 + cols[3]) / 2), yb: 73, hy: 45, jp: 1 });
   /* red chochin for taverns and inns, blue for the rest of the shops */
-  if (shop && !['acc', 'potion', 'healer', 'invest', 'gamble', 'premium'].includes(houseTradeOf(d))) { const lx = cols[0] + 5, lc = kind === 'tavern' || kind === 'healer' ? '#d0402e' : '#2f5a8a'; P(lx + 2, 44, 1, 3, woodD); P(lx, 47, 5, 1, '#1a1210'); P(lx - 1, 48, 7, 6, lc); P(lx, 49, 1, 4, shade(lc, .3)); P(lx, 54, 5, 1, '#1a1210'); }
+  if (shop && !['acc', 'potion', 'healer', 'invest', 'tale', 'premium'].includes(houseTradeOf(d))) { const lx = cols[0] + 5, lc = kind === 'tavern' || kind === 'healer' ? '#d0402e' : '#2f5a8a'; P(lx + 2, 44, 1, 3, woodD); P(lx, 47, 5, 1, '#1a1210'); P(lx - 1, 48, 7, 6, lc); P(lx, 49, 1, 4, shade(lc, .3)); P(lx, 54, 5, 1, '#1a1210'); }
   outlineCanvas(pp.cv);
   pp.cv._own = 1;
   return { img: pp.cv, ox: -(d.w * TILE) / 2 - ART, oy: -(H + 1) * ART + 2, labelDy, labelFont };
@@ -3474,7 +3485,7 @@ window.NEW_JEJUHOUSE = function (p, painter, shade, outlineCanvas, TILE, ART) {
   /* ---- \uac00\uc6b4\ub370 \ubb38 ---- */
   const dx0 = cols[1] + 4, dx1 = cols[2] - 1, dw = dx1 - dx0, dy0 = 42, dy1 = 72;
   P(dx0 - 1, dy0 - 1, dw + 2, dy1 - dy0 + 1, woodD);
-  const shop = ['shop', 'smith', 'tavern', 'premium', 'gamble', 'healer', 'trade'].includes(kind);
+  const shop = ['shop', 'smith', 'tavern', 'premium', 'tale', 'healer', 'trade'].includes(kind);
   if (shop) {   /* \uc5f4\ub9b0 \uac00\uac8c: \uc5b4\ub450\uc6b4 \uc548\ucabd + \uac08\uc637 \ube5b \ubc1c */
     const cur = { armor: '#2f4f86', weapon: '#7a2f2a', potion: '#3f7a52', accessory: '#6a3f86', general: '#8a6a2a' }[cat] || (kind === 'healer' ? '#2f6f7a' : '#a8623a');
     P(dx0, dy0, dw, dy1 - dy0, '#2e2018'); P(dx0, dy1 - 6, dw, 6, '#4e3524');
@@ -3545,11 +3556,11 @@ function newHouse(p) {
 }
 
 /* ===== v352b: \uac04\ud310(\ud06c\uac8c + \uc5c5\uc885 \uadf8\ub9bc)\uacfc \uac00\uac8c\ub9c8\ub2e4\uc758 \ud754\uc801 \u2014 \uc138 \uac00\uc9c0 \uc9d1\uc774 \ud568\uaed8 \uc4f4\ub2e4 ===== */
-/* \uc5c5\uc885: weapon \u00b7 armor \u00b7 acc \u00b7 potion \u00b7 general \u00b7 region \u00b7 smith \u00b7 tavern \u00b7 healer \u00b7 invest \u00b7 gamble \u00b7 station \u00b7 premium (\uadf8 \ubc16\uc740 null) */
+/* \uc5c5\uc885: weapon \u00b7 armor \u00b7 acc \u00b7 potion \u00b7 general \u00b7 region \u00b7 smith \u00b7 tavern \u00b7 healer \u00b7 invest \u00b7 tale \u00b7 station \u00b7 premium (\uadf8 \ubc16\uc740 null) */
 function houseTradeOf(d) {
   if (!d || !d.kind) return null;
   if (d.kind === 'shop') return d.cat === 'accessory' ? 'acc' : d.cat === 'gear' ? 'weapon' : d.cat || 'region';
-  return ['smith', 'tavern', 'healer', 'invest', 'gamble', 'station', 'premium', 'trade'].includes(d.kind) ? d.kind : null;
+  return ['smith', 'tavern', 'healer', 'invest', 'tale', 'station', 'premium', 'trade'].includes(d.kind) ? d.kind : null;
 }
 /* \uac04\ud310 \uc591 \ub05d\uc5d0 \ub123\ub294 7\u00d77 \uc5c5\uc885 \uadf8\ub9bc */
 function tradeEmblem(P, shade, t, x, y) {
@@ -3563,7 +3574,7 @@ function tradeEmblem(P, shade, t, x, y) {
     case 'smith': P(x + 1, y, 4, 2, st); P(x + 3, y + 2, 1, 2, wd); P(x, y + 4, 7, 1, '#5a5f66'); P(x + 1, y + 5, 5, 1, '#5a5f66'); P(x + 2, y + 6, 3, 1, '#3a3e44'); P(x, y + 4, 2, 1, st); break;
     case 'tavern': P(x + 2, y, 3, 1, wd); P(x + 1, y + 1, 5, 5, '#8a5a32'); P(x + 2, y + 6, 3, 1, wd); P(x + 1, y + 1, 1, 5, '#b07a48'); P(x + 2, y + 3, 3, 2, '#efe6d0'); break;
     case 'invest': P(x + 1, y, 5, 7, gold); P(x, y + 1, 7, 5, gold); P(x + 2, y + 2, 3, 3, ink); P(x + 1, y + 1, 1, 1, '#fff2a8'); break;
-    case 'gamble': P(x, y, 7, 7, '#efe6d0'); P(x + 1, y + 1, 1, 1, red); P(x + 5, y + 5, 1, 1, ink); P(x + 3, y + 3, 1, 1, ink); P(x + 5, y + 1, 1, 1, ink); P(x + 1, y + 5, 1, 1, ink); break;
+    case 'tale': P(x, y + 1, 7, 5, '#efe6d0'); P(x + 3, y + 1, 1, 5, '#c9b98f'); P(x + 1, y + 2, 1, 3, ink); P(x + 5, y + 2, 1, 3, ink); P(x, y + 6, 7, 1, red); break;   /* \ud3bc\uce5c \ucc45 */
     case 'station': P(x, y, 2, 6, sd); P(x + 5, y, 2, 6, sd); P(x + 1, y + 5, 5, 2, sd); P(x, y, 2, 1, st); P(x + 5, y, 2, 1, st); break;
     case 'trade': P(x + 3, y, 1, 7, wd); P(x, y + 1, 7, 1, wd); P(x, y + 2, 1, 2, '#c9bfa6'); P(x + 6, y + 2, 1, 2, '#c9bfa6'); P(x - 0, y + 4, 3, 1, gold); P(x + 4, y + 4, 3, 1, gold); P(x + 2, y + 6, 3, 1, wd); break;   /* \uc800\uc6b8 */
     case 'premium': P(x + 1, y + 2, 5, 4, gold); P(x, y + 1, 1, 2, gold); P(x + 3, y, 1, 2, gold); P(x + 6, y + 1, 1, 2, gold); P(x + 3, y + 3, 1, 2, red); P(x + 1, y + 6, 5, 1, '#b8862a'); break;
@@ -3642,7 +3653,7 @@ function houseTrade(P, shade, t, o) {
       const s = rc - 6; P(s, yb - 8, 12, 4, o.jp ? '#b08a5a' : '#8a6238'); P(s, yb - 8, 12, 1, '#c8a070'); P(s + 11, yb - 9, 4, 1, wd); P(s + 1, yb - 11, 4, 3, '#d8c79a'); P(s + 6, yb - 12, 4, 4, '#a87a48');
       P(s + 3, yb - 5, 5, 5, ink); P(s + 4, yb - 4, 3, 3, '#8a929a'); P(s + 5, yb - 3, 1, 1, ink);
       break; }
-    case 'gamble': lantern(lc - 2, '#d0402e'); lantern(rc - 2, '#d0402e'); crate(rc - 4, 7, 5, '#3a2a1a'); P(rc - 3, yb - 8, 3, 3, '#efe6d0'); P(rc - 2, yb - 7, 1, 1, red); P(rc + 1, yb - 7, 2, 2, '#efe6d0'); break;
+    case 'tale': lantern(lc - 2, '#d0402e'); lantern(rc - 2, '#d0402e'); crate(rc - 4, 7, 5, '#3a2a1a'); P(rc - 3, yb - 7, 5, 2, '#efe6d0'); P(rc - 1, yb - 7, 1, 2, '#c9b98f'); break;
     case 'premium': {                      /* \uc591\ucabd: \ube44\ub2e8 \ud718\uc7a5 + \uae08\ube5b \ud654\ubcd1 */
       for (const cx of [lc, rc]) { P(cx - 6, hy, 13, 2, '#b8862a'); P(cx - 6, hy + 2, 3, 7, '#8a2a4a'); P(cx + 4, hy + 2, 3, 7, '#8a2a4a'); P(cx - 6, hy + 2, 1, 7, '#b84a6a'); P(cx - 3, hy + 2, 7, 3, '#a83a5a'); P(cx - 6, hy, 13, 1, '#ffe08a'); }
       jar(rc - 3, 8, '#d8a83a'); P(rc - 2, yb - 12, 1, 4, '#3f7a52'); P(rc, yb - 13, 1, 5, '#3f7a52'); P(rc - 3, yb - 13, 2, 2, '#ff8ab0'); P(rc + 1, yb - 14, 2, 2, '#ff8ab0');
@@ -6365,14 +6376,14 @@ const MENU = {
     h += `<div class="row"><div class="tx"><div class="t1">\uc790\ub3d9 \uc90d\uae30</div><div class="t2">\uac00\uae4c\uc6b4 \uc804\ub9ac\ud488\uc744 \uc790\ub3d9\uc73c\ub85c \uc90d\uc2b5\ub2c8\ub2e4</div></div><button class="btn ${p.settings.autoLoot ? 'teal' : ''}" data-a="toggle" data-v="autoLoot">${p.settings.autoLoot ? '\ucf2c' : '\ub054'}</button></div>`;
     h += `<div class="row"><div class="tx"><div class="t1">\uc2dc\uc138 \uc804\uad11\ud310</div><div class="t2">\ud83d\udcc8 \uc2dc\uc138 \ubc84\ud2bc(Tab)\uc744 \ub204\ub974\uba74 \ud654\uba74 \uc544\ub798\uc5d0 \uc0c1\ub2e8 \uc8fc\uad8c \uc2dc\uc138\uac00 \ud3bc\uccd0\uc9d1\ub2c8\ub2e4. \ub044\uba74 \ubc84\ud2bc\ub3c4 \uc228\uaca8\uc694</div></div><button class="btn ${p.settings.ticker !== false ? 'teal' : ''}" data-a="toggle" data-v="ticker">${p.settings.ticker !== false ? '\ucf2c' : '\ub054'}</button></div>`;
     h += `<div class="row"><div class="tx"><div class="t1">\uae38 \uc548\ub0b4 \ud654\uc0b4\ud45c</div><div class="t2">\uc9c0\uae08 \uc774\uc57c\uae30 \ubaa9\ud45c\uac00 \uc788\ub294 \ucabd\uc744 \uae08\uc0c9 \ud654\uc0b4\ud45c\ub85c \uac00\ub9ac\ud0b5\ub2c8\ub2e4</div></div><button class="btn ${p.settings.guide !== false ? 'teal' : ''}" data-a="toggle" data-v="guide">${p.settings.guide !== false ? '\ucf2c' : '\ub054'}</button></div>`;
-    h += `<div class="row"><div class="tx"><div class="t1">\uac70\ub798 \uc694\uccad \ubc1b\uae30</div><div class="t2">\uc0ac\ub0e5\ud130\uc5d0\uc11c \ub9cc\ub09c \ub2e4\ub978 \ubaa8\ud5d8\uac00\uac00 \uac00\ub054 \uac70\ub798\ub97c \uccad\ud569\ub2c8\ub2e4</div></div><button class="btn ${p.settings.tradeReq !== false ? 'teal' : ''}" data-a="toggle" data-v="tradeReq">${p.settings.tradeReq !== false ? '\ucf2c' : '\ub054'}</button></div>`;
+    h += `<div class="row"><div class="tx"><div class="t1">\uac70\ub798 \uc694\uccad \ubc1b\uae30</div><div class="t2">\uc0ac\ub0e5\ud130\uc5d0\uc11c \ub9cc\ub09c \ubaa8\ud5d8\uac00\uac00 \uac00\ub054 \uac70\ub798\ub97c \uccad\ud569\ub2c8\ub2e4 \u00b7 \uc7bf\ube5b \uc774\ub984\uc740 \uac8c\uc784\uc774 \uc138\uc6b4 \uc0ac\ub78c</div></div><button class="btn ${p.settings.tradeReq !== false ? 'teal' : ''}" data-a="toggle" data-v="tradeReq">${p.settings.tradeReq !== false ? '\ucf2c' : '\ub054'}</button></div>`;
     h += `<div class="row"><div class="tx"><div class="t1">\uc9c0\uae08 \uc800\uc7a5</div><div class="t2">\uc790\ub3d9 \uc800\uc7a5\uc740 20\ucd08\ub9c8\ub2e4, \ub9f5 \uc774\ub3d9\ud560 \ub54c \ub429\ub2c8\ub2e4</div></div><button class="btn" data-a="save">\uc800\uc7a5</button></div>`;
     h += `<div class="sep"></div><b>\uc870\uc791\ubc95</b><div class="muted" style="margin-top:4px;line-height:1.8">\ud83d\udcf1 \ud3f0: \uc67c\ucabd \uc870\uc774\uc2a4\ud2f1 \uc774\ub3d9 \u00b7 \uc624\ub978\ucabd \ubc84\ud2bc \uacf5\uaca9/\uae30\uc220 \u00b7 \ud654\uba74\uc744 \ub204\ub974\uba74 \uadf8\uacf3\uc73c\ub85c \uc774\ub3d9, NPC\ub97c \ub204\ub974\uba74 \ub300\ud654, \ubaac\uc2a4\ud130\ub97c \ub204\ub974\uba74 \uacf5\uaca9<br>\ud83d\udcbb PC: WASD/\ubc29\ud5a5\ud0a4 \uc774\ub3d9 \u00b7 Space/J \uacf5\uaca9 \u00b7 1~4 \uae30\uc220 \u00b7 Q HP\ubb3c\uc57d \u00b7 R MP\ubb3c\uc57d \u00b7 E \ub300\ud654 \u00b7 T \uc790\ub3d9\uc0ac\ub0e5 \u00b7 I \uac00\ubc29 \u00b7 C \uce90\ub9ad\ud130 \u00b7 K \uae30\uc220 \u00b7 L \uc774\uc57c\uae30 \u00b7 M \uc9c0\ub3c4 \u00b7 P \ub3d9\ub8cc \u00b7 B \ub3c4\uac10 \u00b7 Esc \ub2eb\uae30</div>`;
     /* v322: \uc5c5\ub370\uc774\ud2b8 \ub0b4\uc5ed\uc740 \uc811\uc5b4 \ub454\ub2e4 (\ucd08\uae30\ud654 \ubc84\ud2bc\uae4c\uc9c0 \uc2a4\ud06c\ub864\uc774 \uae38\uc5b4\uc11c) */
     let notes = '';
   if (window.WALK712 && typeof WALK712_META !== 'undefined' && WALK712_META.peddler) notes += `<div class="sep"></div><b>v718 \ub9c8\uc744 \uc0ac\ub78c \uac77\uae30 2</b><br>\u00b7 \ubcf4\ubd80\uc0c1 \u00b7 \ubc29\ubb3c\uc7a5\uc218 \u00b7 \uc57d\ucd08 \uce90\ub294 \ucc98\ub140 \u00b7 \uc120\ube44 \u00b7 \uc545\uc0ac \u00b7 \uc21c\ub840\uc790\uac00 \ubbf8\ub044\ub7ec\uc9c0\ub4ef \ub2e4\ub2c8\ub358 \uac83 \u2014 \uac77\uae30 8\uc7a5 \ucd94\uac00 \u00b7 \ubcf4\ubd80\uc0c1 \u00b7 \uc57d\ucd08\uafbc\uc740 \uc606 \u00b7 \ub4b7\ubaa8\uc2b5\ub3c4 \uc0c8\ub85c (\ub4a4\ub97c \ubd10\ub3c4 \uc55e\ubaa8\uc2b5\uc774\ub358 \uac83)`;
   notes += `<div class="sep"></div><b>v770 \uc7a5\ube44\ub294 \uc9c1\uc811</b><br>\u00b7 \uc8fc\uc6b4 \uc7a5\ube44 \u00b7 \ub808\ubca8\uc774 \uc62c\ub77c \ub084 \uc218 \uc788\uac8c \ub41c \uc7a5\ube44\ub97c \uc800\uc808\ub85c \ubc14\uafd4 \ub07c\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4 \u2014 \uc804\ud22c \ub4a4 \u300c\uc0c8 \uac11\uc637 \u00b7 \ubc29\uc5b4 +130 [\ube44\uad50]\u300d \uc904\uc744 \ub20c\ub7ec \uac00\ubc29\uc5d0\uc11c \uc9c1\uc811 \uac08\uc544\uc785\uae30 \u00b7 \ucc98\uc74c \ubb34\uae30(\uc9c1\uc5c5 \uace0\ub97c \ub54c)\ub294 \uadf8\ub300\ub85c \ub07c\uc6cc \uc90c \u00b7 \uc608\uc804\ucc98\ub7fc \ud558\ub824\uba74 \uc124\uc815 \u300c\ub354 \uc88b\uc740 \uc7a5\ube44 \uc790\ub3d9 \ucc29\uc6a9\u300d \ucf1c\uae30`;
-  notes += `<div class="sep"></div><b>v1333 \u2014 \ubcf8\ud3b8 \ubc18\uc601 \u2014 v1166~v1333</b><br>\u00b7 \uc2dc\ud5d8\ud310\uc5d0\uc11c \ub2e4\ub4ec\ub358 \uac83\uc744 \ubcf8\ud3b8\uc5d0 \ubaa8\ub450 \uc62c\ub838\uc2b5\ub2c8\ub2e4(\uc18c\ub9ac \u00b7 \uadf8\ub9bc \u00b7 \uae38 \u00b7 \uc18d \uc815\ub9ac)<br>\u00b7 \ubaac\uc2a4\ud130 \uc4f0\ub7ec\uc9c0\ub294 \uc18c\ub9ac \u00b7 \uc7ac\uc9c8\ubcc4 \ud0c0\uaca9\uc74c \u00b7 \ubb34\uae30\ubcc4 \ud3c9\ud0c0 \uc18c\ub9ac\uac00 \ubcf8\ud3b8\uc5d0\ub3c4 \ub0a9\ub2c8\ub2e4<br>\u00b7 (12/24) \ub2e4\uc2dc \ucf30\uc744 \ub54c \uc2dc\uc791 \ud654\uba74\uc5d0 \ub0b4 \uce90\ub9ad\ud130\uac00 \uc548 \ub098\uc624\ub358 \uac83\uc744 \uace0\ucce4\uc2b5\ub2c8\ub2e4<br>\u00b7 (12/24) \uc77c\ubcf8 \uba85\uc18c \uadf8\ub9bc\uacfc \uae00\uc744 \ub2e4\ub4ec\uc5c8\uc2b5\ub2c8\ub2e4 \u2014 \uc11c\ub85c \uc778\uc0ac\ud558\ub294 \uc7a5\uba74\uc73c\ub85c`;
+  notes += `<div class="sep"></div><b>v1333 \u2014 \ubcf8\ud3b8 \ubc18\uc601 \u2014 v1166~v1333</b><br>\u00b7 \uc2dc\ud5d8\ud310\uc5d0\uc11c \ub2e4\ub4ec\ub358 \uac83\uc744 \ubcf8\ud3b8\uc5d0 \ubaa8\ub450 \uc62c\ub838\uc2b5\ub2c8\ub2e4(\uc18c\ub9ac \u00b7 \uadf8\ub9bc \u00b7 \uae38 \u00b7 \uc18d \uc815\ub9ac)<br>\u00b7 \ubaac\uc2a4\ud130 \uc4f0\ub7ec\uc9c0\ub294 \uc18c\ub9ac \u00b7 \uc7ac\uc9c8\ubcc4 \ud0c0\uaca9\uc74c \u00b7 \ubb34\uae30\ubcc4 \ud3c9\ud0c0 \uc18c\ub9ac\uac00 \ubcf8\ud3b8\uc5d0\ub3c4 \ub0a9\ub2c8\ub2e4<br>\u00b7 (12/24) \ub2e4\uc2dc \ucf30\uc744 \ub54c \uc2dc\uc791 \ud654\uba74\uc5d0 \ub0b4 \uce90\ub9ad\ud130\uac00 \uc548 \ub098\uc624\ub358 \uac83\uc744 \uace0\ucce4\uc2b5\ub2c8\ub2e4<br>\u00b7 (12/24) \uc77c\ubcf8 \uba85\uc18c \uadf8\ub9bc\uacfc \uae00\uc744 \ub2e4\ub4ec\uc5c8\uc2b5\ub2c8\ub2e4 \u2014 \uc11c\ub85c \uc778\uc0ac\ud558\ub294 \uc7a5\uba74\uc73c\ub85c<br>\u00b7 (12/24) \uccad\uc6d4\ucd0c \ud640\uc9dd \ub180\uc774\ud310\uc744 \ube90\uc2b5\ub2c8\ub2e4 \u2014 \uadf8 \uc790\ub9ac\uc5d0 \ud314\ub3c4 \uad6c\uacbd\uac70\ub9ac\ub97c \ub4e4\ub824\uc8fc\ub294 \uc774\uc57c\uae30\uafbc \uacfd\uc7ac\ub2f4<br>\u00b7 (12/24) \uac8c\uc784\uc774 \uc138\uc6b4 \uc0ac\ub78c\uc740 \uc774\ub984\uc774 \uc7bf\ube5b\uc785\ub2c8\ub2e4 \u00b7 \ub2e4\ub978 \uc720\uc800\uc758 \ubaa8\uc2b5\uc740 \uadf8\ub300\ub85c \uae08\ube5b`;
   notes += `<div class="sep"></div><b>v1332 \u2014 \ub9de\uc744 \ub54c \uc9c0\ud321\uc774 \uac13 \uc790\ub9ac</b><br>\u00b7 \ubc29\uc220\uac00 \uc9c0\ud321\uc774\uc758 \uac13\uc774 \ub9de\ub294 \uc21c\uac04 \ud55c \uce78 \ub4e4\ub9ac\ub358 \uac83\uc744 \uace0\ucce4\uc2b5\ub2c8\ub2e4`;
   notes += `<div class="sep"></div><b>v1331 \u2014 \ub300\uc804\u2013\uad11\uc8fc \uae38 \uc138 \uc7a5\uba74</b><br>\u00b7 \ub300\uc804\u2013\uad11\uc8fc \uae38 \uc138 \uce78\uc744 \uc0c8\ub85c \uadf8\ub9bc: \uc131 \ubc16 \ub17c\ubc2d \u2192 \uac08\uc7ac \uace0\uac2f\ub9c8\ub8e8(\ubc15\uc11d \uc61b\uae38 \u00b7 \ub108\ub7ed\ubc14\uc704 \u00b7 \ub2e8\ud48d) \u2192 \ub300\uc232\uacfc \ucc28\ubc2d<br>\u00b7 \ube7d\ube7d\ud558\ub358 \ub098\ubb34 \u00b7 \ubc14\uc704\ub97c \uc18e\uace0 \uce78\ub9c8\ub2e4 \ub2e4\ub978 \ube5b \u00b7 \ub099\uc5fd \u00b7 \uc548\uac1c`;
   notes += `<div class="sep"></div><b>v1330 \u2014 \uc18d \uc815\ub9ac \u2014 \uae30\uc220 \uc4f0\uae30 \ud55c \ud45c\ub85c</b><br>\u00b7 \uac89\uc73c\ub85c \ubc14\ub010 \uac83 \uc5c6\uc74c(\uae30\uc220\uc744 3,076\ubc88 \uc368 \ubcf4\uba70 \uc804 \u00b7 \ud6c4 \ub611\uac19\uc740\uc9c0 \uac80\uc0ac\ud568)<br>\u00b7 \uae30\uc220\uc744 \uc4f8 \ub54c \ub3c4\ub294 \ub367\ub304 \ucc98\ub9ac 27\uac00\uc9c0\ub97c \ud45c \ud558\ub098\ub85c \ubaa8\uc74c`;
@@ -6579,7 +6590,7 @@ const MENU = {
   notes += `<div class="sep"></div><b>v1129 \u2014 \uba85\uc18c\uc5d0 \uadf8 \uc2dc\uc808 \uc0ac\ub78c\ub4e4</b><br>\u00b7 \uacbd\ubcf5\uad81 \u00b7 \uc218\uc6d0\ud654\uc131 \u00b7 \ub300\ub3d9\ubb38\uc5d0 \uadf8\uacf3 \uadf8 \uc2dc\uc808 \uc0ac\ub78c\uc774 \uc0b6 \u2014 \uae08\uad70 \uc21c\ub77c \u00b7 \uc870\ud68c \u00b7 \uad81\ub140 \u00b7 \uc7a5\uc6a9\uc601 \uc870\ub828 \u00b7 \ucd95\uc131 \uc77c\uafbc \u00b7 \uc7a5\uafbc \u00b7 \ub098\ub8e8 \ubc43\uc0ac\uacf5 \u00b7 \uc9d0\uafbc \u00b7 \uc2dc\ud68c \uc120\ube44<br>\u00b7 \ubc24\uc5d4 \ub4f1\ub871 \ub4e0 \uc21c\ub77c \u00b7 \uc218\uc6d0 \uc131\ubcbd \uc57c\uc870 \ud683\ubd88 \u00b7 \ud3c9\uc591 \uc7a5\ud130 \ub4f1<br>\u00b7 \uc131\uc0b0 \uac80\uc740 \ubaa8\ub798\ubc2d \ub0a8\uc0c9 \ub124\ubaa8 \uace0\uce68 \u00b7 \ub9c8\ub2f9 \uc6b0\ubb3c \u00b7 \uc7a5\ub3c5 \uc77c\uafbc\uc774 \uc9c0\ubd95 \ub4a4\uc5d0 \uac00\ub9ac\uc9c0 \uc54a\uac8c`;
   notes += `<div class="sep"></div><b>v1128 \u2014 \uad00\ub9ac\ub294 \ub3d9\ub8cc \u00b7 \uc77c\uc740 \uba38\uc2b4</b><br>\u00b7 \uba38\uc2b4 \u00b7 \uacc4\uc9d1\uc885 \uc77c \ubab8\uc9d3 \uc0c8\ub85c \u2014 \ub9c8\ub2f9 \u00b7 \uc7a5\ub3c5 \ube44\uc9c8, \ubc29\uc557\uac04 \uc808\uad6c, \uc6b0\ubb3c \uc904 \ub2f9\uae30\uae30, \ube68\ub798 \ubc29\ub9dd\uc774\uc9c8, \uc6b0\ub9ac \ubaa8\uc774 \ubfcc\ub9ac\uae30<br>\u00b7 \uc804 \ub3d9\ub8cc\ub294 \uc77c\ud558\uc9c0 \uc54a\uace0 \uba38\uc2b4 \uacc1\uc5d0\uc11c \uc0b4\ud54c \u2014 \uac00\ub054 \uc774\ub974\uba74 \uba38\uc2b4\uc774 \ub300\ub2f5 (\ub9c8\ub984 = \ubc2d \u00b7 \uc6b0\ub9ac, \uc219\uc218 = \uc7a5\ub3c5 \u00b7 \uc6b0\ubb3c \u00b7 \ubc29\uc557\uac04, \ud638\uc704 = \uc9d1 \uc55e \uc21c\ucc30)<br>\u00b7 \uc0b0\ubb3c \ub098\ub974\uae30\ub294 \uba38\uc2b4 \ubaab (\uba38\uc2b4\uc774 \uc5c6\uc744 \ub54c\ub9cc \ub3d9\ub8cc\uac00 \ub098\ub984) \u00b7 \ubc8c\uc774 \u00b7 \uacf3\uac04 \uadf8\ub300\ub85c`;
   notes += `<div class="sep"></div><b>v1127 \u2014 \uad00\ub9ac\ub294 \uc804 \ub3d9\ub8cc \u00b7 \uad00\uc544 \ud310</b><br>\u00b7 \uad00\ub9ac \uc790\ub9ac\ub294 \uc804 \ub3d9\ub8cc\ub9cc \u2014 \uba38\uc2b4\uc740 \ub9c8\ub2f9 \uc77c \u00b7 \uc608\uc804 \uc800\uc7a5\uc758 \uba38\uc2b4 \uad00\ub9ac\ub294 \uc804 \ub3d9\ub8cc\ub85c \ubc14\ub01c<br>\u00b7 \ub9c8\ub2f9 \uc77c\uafbc \u00b7 \uad00\ub9ac \ud310 \uc5bc\uad74\uc774 \uadf8 \ub3d9\ub8cc \ub54c \ubaa8\uc2b5 \uadf8\ub300\ub85c<br>\u00b7 \uace0\uc744 \uad00\ub9ac(\ud604\uac10 \u00b7 \uc810\uc6d0 \u00b7 \ud589\uc218 \ubcf4\uc88c)\uac00 \uadf8 \uace0\uc744 \uac70\ub9ac\ub97c \ub3cc\uc544\ub2e4\ub2d8 \u00b7 \ub9d0\uc744 \uac78\uba74 \uadf8 \uace0\uc744 \ud310<br>\u00b7 \uad00\ub9ac \ud310 \uc704\uc5d0 \uad00\uc544 \uadf8\ub9bc \u2014 \uc790\ub9ac\ub9c8\ub2e4 \uadf8 \ub3d9\ub8cc\uac00 \uc11c \uc788\uc74c \u00b7 \ud749\ubc30`;
-  notes += `<div class="sep"></div><b>v1126 \u2014 \uac00\ucd95 \uc6b0\ub9ac \ud310 \u00b7 \ub09a\uc2dc \ucabd\uc9c0 \u00b7 \ubc18\ub2eb\uc774 \ucc3d</b><br>\u00b7 \uac00\ucd95 \ub3cc\ubcf4\uae30 \ub9e8 \uc704\uc5d0 \uc6b0\ub9ac \ud310 \u2014 \ub0b4 \uac00\ucd95\uc774 \uc6b0\ub9ac \uc548\uc744 \uac70\ub2d0\uace0 \uc27c \u00b7 \uc5ec\ubb3c \u00b7 \uce78 \uc218 \u00b7 \ubc24\ube5b<br>\u00b7 \ub09a\uc2dc \ud310\uc740 \ud55c\uc9c0 \ucabd\uc9c0\ub85c \u00b7 \ub09a\uc2ef\ub300 \uadf8\ub9bc \u00b7 \ub09a\uc740 \ubb3c\uace0\uae30 \uadf8\ub9bc \ud06c\uac8c<br>\u00b7 \uc9d1 \ucc3d \uc5ec\uc12f(\ubc2d \u00b7 \uac00\ucd95 \u00b7 \ubd80\uc5cc \u00b7 \uada4\uc9dd \u00b7 \uc9c4\uc5f4\uc7a5 \u00b7 \uc8fc\ubb38\uc11c)\uacfc \ud589\uc218 \u00b7 \uc5ed\ucc38 \u00b7 \uc0ac\ubc94 \u00b7 \uc804\ub2f9\ud3ec \u00b7 \ub180\uc774\ud310 \u00b7 \uc9d1\ud130 \ubc15\uc528 \ucc3d\ub3c4 \ubc18\ub2eb\uc774 \ud2c0`;
+  notes += `<div class="sep"></div><b>v1126 \u2014 \uac00\ucd95 \uc6b0\ub9ac \ud310 \u00b7 \ub09a\uc2dc \ucabd\uc9c0 \u00b7 \ubc18\ub2eb\uc774 \ucc3d</b><br>\u00b7 \uac00\ucd95 \ub3cc\ubcf4\uae30 \ub9e8 \uc704\uc5d0 \uc6b0\ub9ac \ud310 \u2014 \ub0b4 \uac00\ucd95\uc774 \uc6b0\ub9ac \uc548\uc744 \uac70\ub2d0\uace0 \uc27c \u00b7 \uc5ec\ubb3c \u00b7 \uce78 \uc218 \u00b7 \ubc24\ube5b<br>\u00b7 \ub09a\uc2dc \ud310\uc740 \ud55c\uc9c0 \ucabd\uc9c0\ub85c \u00b7 \ub09a\uc2ef\ub300 \uadf8\ub9bc \u00b7 \ub09a\uc740 \ubb3c\uace0\uae30 \uadf8\ub9bc \ud06c\uac8c<br>\u00b7 \uc9d1 \ucc3d \uc5ec\uc12f(\ubc2d \u00b7 \uac00\ucd95 \u00b7 \ubd80\uc5cc \u00b7 \uada4\uc9dd \u00b7 \uc9c4\uc5f4\uc7a5 \u00b7 \uc8fc\ubb38\uc11c)\uacfc \ud589\uc218 \u00b7 \uc5ed\ucc38 \u00b7 \uc0ac\ubc94 \u00b7 \uc804\ub2f9\ud3ec \u00b7 \uc9d1\ud130 \ubc15\uc528 \ucc3d\ub3c4 \ubc18\ub2eb\uc774 \ud2c0`;
   notes += `<div class="sep"></div><b>v1125 \u2014 \uad00\ub9ac \uc784\uba85 \ud310</b><br>\u00b7 \uad00\ub9ac \uc784\uba85\uc774 \uc0c8 \ucc3d\uc73c\ub85c \u2014 \uc790\ub9ac \ud328(\uc0c8 \uadf8\ub9bc) \u00b7 \uc549\uc740 \uc0ac\ub78c \uc5bc\uad74 \u00b7 \ud488\uacc4 \u00b7 \ub2a5\ub825 \ub9c9\ub300 \u00b7 \uc9c0\uae08 \ud6a8\uacfc<br>\u00b7 \uc790\ub9ac \ud328\ub97c \ub204\ub974\uba74 \uc0ac\ub78c\ub9c8\ub2e4 \ub9de\ub294 \uc815\ub3c4(\ubcc4)\uc640 \uc549\ud788\uba74 \ud6a8\uacfc \u00b7 \uc549\ud788\uae30 \u00b7 \uc0c1\uc5ec \u00b7 \ubb3c\ub7ec\ub098\uae30 \u00b7 \ub0b4\ubcf4\ub0b4\uae30<br>\u00b7 \uc7a5\uacc4\ub294 \ub450\ub8e8\ub9c8\ub9ac\ub85c \u00b7 \uc9d1\ud130 \ubc15\uc528 \u00b7 \uc77c\uafbc \u00b7 \uc0b4\ub9bc \ucc3d\uc758 \u300c\uad00\ub9ac \uc784\uba85\u300d \ub2e8\ucd94\ub85c \uc5f4\ub9bc`;
   notes += `<div class="sep"></div><b>v1124 \u2014 \uac8c\uc784 \uae00 \ub9d0\ud22c\ub97c \uc9e7\uac8c</b><br>\u00b7 \uc54c\ub9bc \u00b7 \ucc3d \ud480\uc774 \u00b7 \ucd94\uc801\uae30 \u00b7 \uc18c\uc2dd \uae00 \ub05d\uc744 \ub2e4\ub978 \uac8c\uc784\ucc98\ub7fc \uc9e7\uac8c (\ubc14\ub01c \u00b7 \uace0\uce68 \u00b7 \uc5c6\uc74c \u00b7 \uc5f4\ub9bc)<br>\u00b7 \uc0ac\ub78c\uc774 \ud558\ub294 \ub9d0(NPC \u00b7 \ub3d9\ub8cc \u00b7 \uc758\ub8b0 \ub300\uc0ac)\uc740 \uadf8\ub300\ub85c`;
   notes += `<div class="sep"></div><b>v1123 \u2014 \ub180\uba74\uc11c \ubc84\ub294 \ub3c8 \u00b7 \uc0ac\ub0e5 \ube44\uc728 \ub9de\ucd94\uae30</b><br>\u00b7 \ub545 \uc784\ub300\ub8cc \u00b7 \ud589\ub82c \uc9d0\uc0af \u00b7 \uc8fc\uad8c \u00b7 \ucd9c\uc790 \ubc30\ub2f9 \u00b7 \ub18d\uc7a5 \uc0b0\ubb3c \uac12\uc774 \u300c\uac00\uc9c4 \uac8c \ub9ce\uc744\uc218\ub85d \ud558\ub098 \ub354 \ub298 \ub54c \ub35c \ub298\uc5b4\ub098\uac8c\u300d \ubc14\ub01d\ub2c8\ub2e4 \u2014 \ub2e4 \ucc44\uc6b0\uba74 \uc0ac\ub0e5\uc758 0.4\ubc30\ucbe4 (\uc608\uc804\uc5d4 8\ubc30)<br>\u00b7 \uc0c1\ub2e8 \uc7a5\ubd80 \uc548\ucabd \ud654\uba74(\uc8fc\uad8c \u00b7 \ub0b4 \uc0c1\ub2e8 \u00b7 \ub545\uacfc \uc9d1)\uc5d0 \ub180\uba74\uc11c \ubc84\ub294 \ub3c8\uc774 \uc0ac\ub0e5\uc758 \uba87 \ubc30\uc778\uc9c0 \ud55c \uc904<br>\u00b7 \uacf3\uac04 \u00b7 \ubc2d \u00b7 \uac00\ucd95 \u00b7 \uc220\ub3c5 \u00b7 \uacfc\uc218\ub3c4 \uaebc \ub454 \ub3d9\uc548\uc740 4\uc2dc\uac04\uae4c\uc9c0\ub9cc \ud750\ub985\ub2c8\ub2e4 (\uc8fc\uad8c \u00b7 \ub545\uacfc \uac19\uac8c)<br>\u00b7 \ub300\uc804 \uc778\uc0bc\uc740 \u300c\ub450 \ubc30 \ube68\ub9ac\u300d\ub9cc (\uac12 1.5\ubc30 \ub364\uc740 \ube8c) \u00b7 \uc220\ub3c5 \ub9c9\uac78\ub9ac 1.3\ubc30 \u00b7 \ub41c\uc7a5 1.4\ubc30 \u00b7 \uc778\uc0bc\uc8fc 1.6\ubc30<br>\u00b7 \ub545 \u00b7 \uace0\uc744 \ub18d\uc7a5 \u00b7 \ucd9c\uc790\uc5d0 \ub3c8\uc744 \ub4e4\uc5ec \ub454 \ubd84\uaed8\ub294 \ud55c \ubc88, \ub4e4\uc778 \ub3c8\uc758 \uc77c\ubd80\ub97c \ub3cc\ub824\ub4dc\ub9bd\ub2c8\ub2e4 (\ub9ce\uc544\uc57c \uc0ac\ub0e5 24\uc2dc\uac04\uc5b4\uce58)`;
@@ -7393,7 +7404,7 @@ notes += `<div class="sep"></div><b>v505 \u2014 \uc2dc\ud5d8\ud310: \ud83d\uddfc
     notes += `<div class="sep"></div><b>v190 \ub514\ud14c\uc77c</b><div class="muted" style="margin-top:4px;line-height:1.8">\uba54\ub274\ub97c \ub204\ub974\uba74 \u2018Lv.10 \ud574\uae08\u2019\uc774 \uacc4\uc18d \ub728\ub358 \ubc84\uadf8 \uc218\uc815 \u00b7 \ubbf8\ub2c8\ub9f5/\uc9c0\ub3c4/\uc138\uacc4\uc804\ub3c4\ub97c \ud654\uba74 \ud574\uc0c1\ub3c4\uc5d0 \ub9de\ucdb0 \uc120\uba85\ud558\uac8c \u00b7 \ub9c8\uc744 NPC\ub294 \uc81c\uc790\ub9ac(\ud589\uc0c1\uc778\ub9cc \ub3cc\uc544\ub2e4\ub2d8) \u00b7 \ub9c8\uc744 AI \uc720\uc800 \uc218 \uc904\uc784 \u00b7 \uc0c1\uc810 \uc678\uad00\uc744 \uc5c5\uc885\u00b7\uc9c0\uc5ed\ubcc4\ub85c \uc0c8\ub85c \uafb8\ubc08 \u00b7 \ucc3d\uc774 \uc5f4\ub824 \uc788\uc73c\uba74 \uc911\uc559 \uc54c\ub9bc\uc744 \ub2eb\uc740 \ub4a4\uc5d0 \ubcf4\uc5ec\uc90c \u00b7 \uae30\uc220\ucc3d \ub3c4\ud2b8 \uc544\uc774\ucf58</div>`;
     notes += `<div class="sep"></div><b>v180 \uc804\ud22c\uac10</b><div class="muted" style="margin-top:4px;line-height:1.8">\uc7a0\uae34 \uba54\ub274\ub294 \uc5b4\ub461\uac8c \ubcf4\uc774\uace0, \ub204\ub974\uba74 \uc5f4\ub9ac\ub294 \uc870\uac74\uc744 \uc54c\ub824\uc918\uc694 \u00b7 \uae30\ubcf8\uacf5\uaca9: \uc900\ube44\u2192\ubca0\uae30(\uc794\uc0c1)\u2192\ub7f0\uc9c0 \u00b7 \ud0c0\uaca9 \uc21c\uac04 \ud788\ud2b8\uc2a4\ud1b1\u00b7\ub3c4\ud2b8 \ubd88\uaf43\u00b7\ub109\ubc31 \u00b7 \uce58\uba85\ud0c0\ub294 \uae08\ube5b \ud3ed\ubc1c \u00b7 \uae30\uc220 \uc774\ud399\ud2b8 \ub3c4\ud2b8 \uc2a4\ud504\ub77c\uc774\ud2b8 (\ucd08\uc2b9\ub2ec \ubca0\uae30\u00b7\uce7c\ub0a0 \uc12c\uad11\u00b7\uce7c\ub0a0 \uace0\ub9ac\u00b7\uc9c0\uba74 \uade0\uc5f4\u00b7\uc5bc\uc74c \uacb0\uc815\u00b7\ubc88\uac1c \uc0ac\uc2ac\u00b7\uc720\uc131\u00b7\ud68c\ubcf5 \uc2ed\uc790\u00b7\ud654\uc5fc\uad6c\u00b7\ubd80\uc801) \u00b7 \uac15\ud0c0/\uae09\uc18c\ucc0c\ub974\uae30\uac00 \uc606\uc758 \uc801 1\ub9c8\ub9ac\uae4c\uc9c0 \ud568\uaed8 \ud0c0\uaca9</div>`;
     notes += `<div class="sep"></div><b>v170 \ub2e4\ub4ec\uae30</b><div class="muted" style="margin-top:4px;line-height:1.8">\uba54\ub274\ub294 \uc5ec\uc815\uc5d0 \ub530\ub77c \ud558\ub098\uc529 \ub098\ud0c0\ub098\uc694 (\uae30\uc220\u00b7\uc9c0\ub3c4\u00b7\ub3d9\ub8cc\u00b7\ub3c4\uac10\u00b7\ud22c\uc790) \u00b7 \uac8c\uc784 \ud654\uba74\uc758 \uc774\ubaa8\uc9c0\ub97c \uc804\ubd80 \ub3c4\ud2b8 \uae00\ub9ac\ud504\ub85c \u00b7 \uae30\uc220 \ubc84\ud2bc \ub3c4\ud2b8 \uc544\uc774\ucf58 \u00b7 \ubb34\uae30\u00b7\ubc29\uc5b4\uad6c\u00b7\uc7a5\uc2e0\uad6c 32\u00d732 \uace0\uae09 \ub3c4\ud2b8 \u00b7 \uc6b0\ub450\uba38\ub9ac\uc804 \uc790\ub3d9\uc0ac\ub0e5\uc740 \uac00\ub2a5\ud558\uc9c0\ub9cc \uc7a5\ud310 \ud68c\ud53c\u00b7\uae30\uc220 \uc5f0\uacc4\uac00 \uc11c\ud234\ub7ec\uc694 (\uc9c1\uc811 \ud558\uba74 \ub354 \ube68\ub9ac!) \u00b7 \uc9c0\uae08\ubcf4\ub2e4 \uc88b\uc740 \uc7a5\ube44\ub97c \uc5bb\uc73c\uba74 \ube44\uad50 \uc218\uce58 \ud45c\uc2dc \u00b7 \uc601\uc6c5\u00b7\uc804\uc124 \uc7a5\ube44 \ub099\ud558 \uc5f0\ucd9c \u00b7 \ucf54\uc778\uc774 \uac00\ub054 \uae09\ub4f1\ub77d\ud558\uace0 \ub274\uc2a4 \uc9c1\ud6c4\uc5d4 \ub354 \uc694\ub3d9\uccd0\uc694</div>`;
-    notes += `<div class="sep"></div><b>v160 \ub2e4\ub4ec\uae30</b><div class="muted" style="margin-top:4px;line-height:1.8">\ud83d\udd14 \uc54c\ub9bc\uc740 \ud55c \ubc88\uc5d0 2\uac1c\uae4c\uc9c0, \uac19\uc740 \uc54c\ub9bc\uc740 \u00d7N\uc73c\ub85c \ud569\uce58\uace0 \ud070 \uba54\uc2dc\uc9c0\ub294 \uc904 \uc11c\uc11c \ud558\ub098\uc529 \u00b7 \ud83c\udff7\ufe0f \uc774\ub984\ud45c\uac00 \uacb9\uce58\uba74 \ube44\ud0a4\uac70\ub098 \uc228\uace0, \uba3c AI \uc720\uc800 \uc774\ub984\u00b7\uc8fc\ubbfc \uc9c1\ud568\uc740 \uc0dd\ub7b5 \u00b7 \ud83d\udcac \ub9d0\ud48d\uc120 \ucd5c\ub300 2\uac1c \u00b7 \ud83c\udfa8 \uba54\ub274\u00b7\uacf5\uaca9\u00b7\ubb3c\uc57d \ubc84\ud2bc \ub3c4\ud2b8 \uc544\uc774\ucf58 \u00b7 \ud83d\udd13 \ub3c4\ubc15 Lv.10 \u00b7 \ud604\uc0c1\uc218\ubc30 Lv.15 \u00b7 \ud22c\uc790\uc13c\ud130/\ubd80\ub3d9\uc0b0 Lv.20\uc5d0 \uc5f4\ub824\uc694 \u00b7 \u26f5 \ubc43\uae38 \uc81c\uc8fc 30\ucd08 \u00b7 \uc77c\ubcf8 1\ubd84, \ubc30\u00b7\ub3cc\uace0\ub798\u00b7\ubb3c\uace0\uae30\u00b7\uc554\ucd08 \ub3c4\ud2b8\ud654 \u00b7 \u23f1\ufe0f \ub9c8\uc744\uacfc \ubc30 \uc704\uc5d0\uc11c\ub294 \ucc3d\uc744 \uc5f4\uc5b4\ub3c4 \uc2dc\uac04\uc774 \ud758\ub7ec\uc694 (\uc0ac\ub0e5\ud130\ub294 \uadf8\ub300\ub85c \uba48\ucda4) \u00b7 \ud83d\uddfa\ufe0f \uc9c0\ub3c4 \uae00\uc790 \uacb9\uce68 \uc815\ub9ac</div>`;
+    notes += `<div class="sep"></div><b>v160 \ub2e4\ub4ec\uae30</b><div class="muted" style="margin-top:4px;line-height:1.8">\ud83d\udd14 \uc54c\ub9bc\uc740 \ud55c \ubc88\uc5d0 2\uac1c\uae4c\uc9c0, \uac19\uc740 \uc54c\ub9bc\uc740 \u00d7N\uc73c\ub85c \ud569\uce58\uace0 \ud070 \uba54\uc2dc\uc9c0\ub294 \uc904 \uc11c\uc11c \ud558\ub098\uc529 \u00b7 \ud83c\udff7\ufe0f \uc774\ub984\ud45c\uac00 \uacb9\uce58\uba74 \ube44\ud0a4\uac70\ub098 \uc228\uace0, \uba3c AI \uc720\uc800 \uc774\ub984\u00b7\uc8fc\ubbfc \uc9c1\ud568\uc740 \uc0dd\ub7b5 \u00b7 \ud83d\udcac \ub9d0\ud48d\uc120 \ucd5c\ub300 2\uac1c \u00b7 \ud83c\udfa8 \uba54\ub274\u00b7\uacf5\uaca9\u00b7\ubb3c\uc57d \ubc84\ud2bc \ub3c4\ud2b8 \uc544\uc774\ucf58 \u00b7 \ud83d\udd13 \ud604\uc0c1\uc218\ubc30 Lv.15 \u00b7 \ud22c\uc790\uc13c\ud130/\ubd80\ub3d9\uc0b0 Lv.20\uc5d0 \uc5f4\ub824\uc694 \u00b7 \u26f5 \ubc43\uae38 \uc81c\uc8fc 30\ucd08 \u00b7 \uc77c\ubcf8 1\ubd84, \ubc30\u00b7\ub3cc\uace0\ub798\u00b7\ubb3c\uace0\uae30\u00b7\uc554\ucd08 \ub3c4\ud2b8\ud654 \u00b7 \u23f1\ufe0f \ub9c8\uc744\uacfc \ubc30 \uc704\uc5d0\uc11c\ub294 \ucc3d\uc744 \uc5f4\uc5b4\ub3c4 \uc2dc\uac04\uc774 \ud758\ub7ec\uc694 (\uc0ac\ub0e5\ud130\ub294 \uadf8\ub300\ub85c \uba48\ucda4) \u00b7 \ud83d\uddfa\ufe0f \uc9c0\ub3c4 \uae00\uc790 \uacb9\uce68 \uc815\ub9ac</div>`;
     notes += `<div class="sep"></div><b>v150 \uc0c8 \uc694\uc18c</b><div class="muted" style="margin-top:4px;line-height:1.8">\ud83d\uddfa\ufe0f \uc9c0\ub3c4(M) \u2192 \ud83c\udf0f \uc138\uacc4\uc804\ub3c4 \u00b7 \ud83c\uddf0\ud83c\uddf7 \ud55c\uad6d \u00b7 \ud83d\uddfe \uc77c\ubcf8 \ud655\ub300 \uc9c0\ub3c4 (\ub3c4\uc2dc\ub97c \ub204\ub974\uba74 \uadf8 \uc9c0\uc5ed \uc0ac\ub0e5\ud130) \u00b7 \u26f5 \ubd80\uc0b0 \u2194 \uc81c\uc8fc(\uc57d 30\ucd08) \u00b7 \ubd80\uc0b0 \u2194 \ud6c4\ucfe0\uc624\uce74(\uc57d 1\ubd84) \ubc30\ub97c \ud0c0\uace0 \ubc14\ub2e4\ub97c \uac74\ub108\uc694 (\ub3cc\uace0\ub798\u00b7\ubb3c\uace0\uae30\u00b7\uc554\ucd08\u00b7\uac08\ub9e4\uae30, \ubc14\ub2e4\ub97c \ub204\ub974\uba74 \ubb3c\uace0\uae30\uac00 \ud280\uc5b4\uc694) \u00b7 \ud83d\udcc8 \uc2dc\uc138 \ub760\ub294 \uc811\ud600 \uc788\ub2e4\uac00 Tab \ub610\ub294 \ud83d\udcc8 \uc2dc\uc138 \ubc84\ud2bc\uc73c\ub85c \ud3bc\uccd0\uc694</div>`;
     notes += `<div class="sep"></div><b>v140 \uc0c8 \uc694\uc18c</b><div class="muted" style="margin-top:4px;line-height:1.8">\u2b06\ufe0f \ub9cc\ub819 120 \u00b7 \uad8c\uc5ed\ubcc4 \ub808\ubca8: \uccad\uc6d4 1~30 \u00b7 \ub300\uc804 30~40 \u00b7 \uad11\uc8fc 40~50 \u00b7 \ub300\uad6c 50~60 \u00b7 \ud3d0\uc131\u00b7\uc6b8\uc0b0 55~70 \u00b7 \ubd80\uc0b0 65~75 \u00b7 \uc218\uc6d0 70~75 \u00b7 \uc778\ucc9c 75~85 \u00b7 \uc11c\uc6b8 80~89 \u00b7 \uc81c\uc8fc 90~99 \u00b7 \uc77c\ubcf8 100~120 \u00b7 \ud83d\udee4\ufe0f \ub3c4\uc2dc\uc640 \ub3c4\uc2dc \uc0ac\uc774 \uac00\ub294 \uae38 13\uacf3 (\uad11\uc8fc\u2194\ubd80\uc0b0 \uc9c1\ud589\ub85c \ud3d0\uc1c4) \u00b7 \ud83d\udc51 \uc9c0\uc5ed \uc6b0\ub450\uba38\ub9ac\ub294 \uad74 3\uce35 \uac00\uc7a5 \uae4a\uc740 \uacf3\uc5d0, \uc4f0\ub7ec\ub728\ub9ac\uba74 \uadc0\ud658\uc9c4\uc774 \uc5f4\ub824\uc694 \u00b7 Lv.75~120 \uc7a5\ube44\uc640 \uc6b0\ub450\uba38\ub9ac \uc804\uc124 15\uc885 \u00b7 \uc774\uc57c\uae30 3\uc7a5 \ucd94\uac00 \u00b7 \ud83d\udc63 \ud754\uc801 \ucd94\uc801 \uc81c\uac70</div>`;
     notes += `<div class="sep"></div><b>v131 \uc0c8 \uc694\uc18c</b><div class="muted" style="margin-top:4px;line-height:1.8">\ud83d\udcb9 \ud22c\uc790\uc13c\ud130(O\ud0a4): \ud83d\udcca \ub0b4 \uc790\uc0b0 \u00b7 \ud83d\udcc8 \uc8fc\uc2dd 6\uc885 \u00b7 \ud83e\ude99 \ucf54\uc778 3\uc885 \u00b7 \ud83c\udfe0 \ubd80\ub3d9\uc0b0 \uc2dc\uc138\u00b7\ub9e4\uac01 \u00b7 \ud83d\udcf0 \ub3d9\ubc29\uc77c\ubcf4 \u00b7 \uc7a5 \uac31\uc2e0 3~5\ubd84 \u00b7 \uc7a5\ub0a0\ub9c8\ub2e4 \ubc30\ub2f9 \u00b7 \uc6b0\ub450\uba38\ub9ac \ud1a0\ubc8c\u00b7\ube44\ubc00 \ud1b5\ub85c \ubc1c\uacac\u00b7\uc138\ub825\uc804\uc774 \uad00\ub828 \uc885\ubaa9\uacfc \uc9c0\uc5ed \ub545\uac12\uc744 \uc6c0\uc9c1\uc5ec\uc694 \u00b7 \ud83c\udfef \ub79c\ub4dc\ub9c8\ud06c \uad50\uccb4: \uac15\ud654 \ubd09\uc218\ub300, \ub0a8\uac04\uc815\uc0ac, \ubc18\uad6c\ub300 \uc554\uac01\ud654, \ud574\ub3d9\uc6a9\uad81\uc0ac, \ub2e4\uc790\uc774\ud6c4 \ud150\ub9cc\uad6c, \ud6c4\uc9c0\uc0b0 \uc13c\uac90 \uc2e0\uc0ac, \uc544\uc774\ub204 \ucf54\ud0c4</div>`;
@@ -7533,12 +7544,10 @@ const NPCV = {
     } else h += `<div class="muted">\ud22c\uc790\ub294 \ub3d9\uc2dc\uc5d0 3\uac74\uae4c\uc9c0</div>`;
     return [`\ud83d\udcc8 ${n.name} \u00b7 \ud22c\uc790\uc18c`, h];
   },
-  gamble(n, ctx) {
-    const p = G.player;
-    let h = sayBox(n, n.def.line) + `<div class="muted" style="margin-bottom:8px">\uc8fc\uc0ac\uc704 \ub450 \uac1c\uc758 \ud569\uc774 \ud640\uc778\uc9c0 \uc9dd\uc778\uc9c0 \ub9de\ud788\uba74 \ud310\ub3c8\uc758 1.9\ubc30!</div>`;
-    for (const bet of [50, 500, 5000].map(b => Math.round(b * (1 + p.lv / 20)))) h += `<div class="row"><div class="tx"><div class="t1">\ud310\ub3c8 ${fmt(bet)}\ub0e5</div></div><button class="btn" data-a="gamble" data-v="odd" data-p="${bet}" ${p.gold < bet ? 'disabled' : ''}>\ud640</button><button class="btn" data-a="gamble" data-v="even" data-p="${bet}" ${p.gold < bet ? 'disabled' : ''}>\uc9dd</button></div>`;
-    if (ctx.msg) h += `<div class="say">${ctx.msg}</div>`;
-    return [`\ud83c\udfb2 ${n.name} \u00b7 \ub180\uc774\ud310`, h];
+  /* \uba85\uc18c \ubcfc\uac70\ub9ac\ub97c \ub4e4\ub824\uc8fc\ub294 \uc774\uc57c\uae30\uafbc */
+  tale(n, ctx) {
+    if (ctx.k == null) ctx.k = rint(0, TALES.length - 1);
+    return [`\ud83d\udcd6 ${n.name} \u00b7 \uc774\uc57c\uae30\uafbc`, sayBox(n, TALES[ctx.k % TALES.length]) + `<button class="btn gold" style="width:100%;margin-top:8px" data-a="tale">\ub2e4\ub978 \uc774\uc57c\uae30</button>`];
   },
   tavern(n, ctx) {
     const p = G.player, cost = 80 + p.lv * 12, hire = 150 + p.lv * 45;
@@ -7730,7 +7739,7 @@ function onModalClickBase(e) {
     case 'craft': { const r = RECIPES.find(x => x.id === b.dataset.v); const err = craft(p, r); toast(err || `\ud83d\udd28 ${ITEMS[r.id].name} \uc81c\uc791 \uc644\ub8cc!`, err ? 'red' : 'gold'); break; }
     case 'invest': { const k = b.dataset.v; p.gold -= price; p.invest.push({ id: uid(), k, amt: price, end: p.playTime + INVESTMENTS[k].mins * 60 }); toast(`\ud83d\udcc8 ${INVESTMENTS[k].n}\uc5d0 ${fmt(price)}\ub0e5 \ud22c\uc790`); break; }
     case 'collectInv': { const inv = p.invest.find(x => x.id === b.dataset.u); const D = INVESTMENTS[inv.k]; const ret = Math.round(inv.amt * rnd(D.min, D.max)); p.gold += ret; p.invest = p.invest.filter(x => x !== inv); toast(`\ud83d\udcc8 \uc815\uc0b0: ${fmt(ret)}\ub0e5 (${ret >= inv.amt ? '+' : ''}${fmt(ret - inv.amt)})`, ret >= inv.amt ? 'gold' : 'red'); break; }
-    case 'gamble': { p.gold -= price; const d1 = rint(1, 6), d2 = rint(1, 6), odd = (d1 + d2) % 2 === 1, win = (b.dataset.v === 'odd') === odd; if (win) p.gold += Math.round(price * 1.9); ctx.msg = `\ud83c\udfb2 ${d1} + ${d2} = ${d1 + d2} (${odd ? '\ud640' : '\uc9dd'}) \u2014 ${win ? `<b style="color:var(--gold2)">\uc774\uacbc\uc2b5\ub2c8\ub2e4! +${fmt(Math.round(price * .9))}\ub0e5</b>` : '<b style="color:#ff9a8a">\uc84c\uc2b5\ub2c8\ub2e4\u2026</b>'}`; Sfx.coin(); break; }
+    case 'tale': ctx.k = (ctx.k | 0) + 1; Sfx.click(); break;
     case 'rest': p.gold -= price; p.hp = p.s.maxHp; p.mp = p.s.maxMp; p.buffs.food = 30; calcStats(p); for (const c of G.party) { if (c.hp <= 0) reviveCompanion(c, 1); c.hp = c.s.maxHp; c.mp = c.s.maxMp; } toast('\ud83d\udc9a \uae30\uc6b4 \uac00\ub4dd', 'blue'); Sfx.potion(); break;
     case 'hire': { if (G.party.length >= 2) break; const def = { job: b.dataset.v, name: b.dataset.n }; p.gold -= price; p.partyDefs.push(def); const c = makeCompanion(def, p.lv); c.slot = G.party.length; c.x = p.x + 20; c.y = p.y + 10; G.party.push(c); ctx.cands = ctx.cands.filter(x => x.job !== def.job || x.name !== def.name); toast(`\ud83d\udc65 ${def.name}(${JOBS[def.job].n}) \ub3d9\ub8cc \ud569\ub958!`, 'gold'); checkAchievements(); break; }
     case 'travel': p.gold -= price; closeModal(); warpTo(b.dataset.v); return;
@@ -7863,10 +7872,15 @@ const Input = { joy: { x: 0, y: 0 }, keys: new Set(), atkHeld: false, pid: null,
 
 /* ---------------- toasts / chat / banner ---------------- */
 /* v513: toast \uc6d0\ubcf8\uc740 \ub4a4 \ud310\uc774 \ud1b5\uc9f8\ub85c \ub300\uccb4\ud574 \uc8fd\uc740 \ucf54\ub4dc\uc600\uc74c \u2192 \uc9c0\uc6c0 */
+/* \uac8c\uc784\uc774 \uc138\uc6b4 \uc0ac\ub78c(AI_NAMES)\uc758 \uc774\ub984\uc740 \uc7bf\ube5b \u2014 \ub2e4\ub978 \uc720\uc800\uc758 \ubaa8\uc2b5(\uae08\ube5b) \u00b7 \ub098(\ud770\uc0c9) \u00b7 \ub3d9\ub8cc(\ud558\ub298\uc0c9)\uc640 \uc11e\uc5ec \ubcf4\uc774\uc9c0 \uc54a\uac8c */
+const AI_COL = '#a9b4c2';
+function isAiName(n) { return !!n && AI_NAMES.includes(n) && !(G.player && n === G.player.name); }
+function aiB(n) { return `<b${isAiName(n) ? ` style="color:${AI_COL}"` : ''}>${esc(n)}</b>`; }
 function chat(who, text, sys) {
   const box = $('chat'); if (!box) return;
   const el = document.createElement('div'); el.className = 'c';
-  el.innerHTML = sys ? `<span class="sys">${/^\s*\[/.test(String(text)) ? '' : '[\uc54c\ub9bc] '}${esc(text)}</span>` : `<span class="who">${esc(who)}</span>: ${esc(text)}`;
+  const m = sys && /^(\S+?)\ub2d8[\uc774\uc758]/.exec(String(text)), sysT = m && isAiName(m[1]) ? aiB(m[1]) + esc(String(text).slice(m[1].length)) : esc(text);
+  el.innerHTML = sys ? `<span class="sys">${/^\s*\[/.test(String(text)) ? '' : '[\uc54c\ub9bc] '}${sysT}</span>` : `<span class="who"${isAiName(who) ? ` style="color:${AI_COL}"` : ''}>${esc(who)}</span>: ${esc(text)}`;
   box.appendChild(el); while (box.children.length > 6) box.firstChild.remove();
 }
 let bannerT = null;
@@ -10623,7 +10637,7 @@ function draw() {
   /* names & bars on top */
   for (const mm of G.mobs) if (mm.hp > 0 && mm.x > L && mm.x < R && mm.y > Tp && mm.y < B) drawMobUI(mm);
   for (const n of G.npcs) drawNameTag(n.x, n.y - 58 + (n.drawDy || 0), n.name, '#fff1b8', n.inShop ? null : n.role);   /* v352: \uac00\uac8c \uc548 \uc8fc\uc778\uc740 \uac04\ud310\uc774 \uc9c1\ud568\uc744 \ub300\uc2e0\ud55c\ub2e4 */
-  for (const a of G.ais) { if (a.ghost) drawNameTag(a.x, a.y - 58, a.name, '#ffe9a8', a.sub); else drawNameTag(a.x, a.y - 56, a.name, '#9fe8b0'); if (a.bubbleT > 0) drawBubble(a.x, a.y - 76, a.bubble); }
+  for (const a of G.ais) { if (a.ghost) drawNameTag(a.x, a.y - 58, a.name, '#ffe9a8', a.sub); else drawNameTag(a.x, a.y - 56, a.name, AI_COL); if (a.bubbleT > 0) drawBubble(a.x, a.y - 76, a.bubble); }
   for (const n of G.npcs) if (n.bubbleShow > 0 && n.bubble) drawBubble(n.x, n.y - 82 + (n.drawDy || 0), n.bubble);
   for (const c of G.party) { drawNameTag(c.x, c.y - 58, c.name, '#9fd8ff'); drawBar(c.x, c.y - 52, 30, c.hp / c.s.maxHp, '#4fd07a'); }
   drawNameTag(p.x, p.y - 58, p.name, '#ffffff', p.title ? `[${p.title}]` : null);
@@ -11592,7 +11606,7 @@ MENU.map = function (ctx) {
    2) \uc774\ub984\ud45c: \ud55c \ud504\ub808\uc784\uc758 \uc774\ub984\ud45c\ub97c \ubaa8\uc544 \uc911\uc694\ub3c4 \uc21c\uc73c\ub85c \ubc30\uce58,
       \uacb9\uce58\uba74 \uc0b4\uc9dd \uc704\ub85c \ube44\ud0a4\uace0 \uadf8\ub798\ub3c4 \uacb9\uce58\ub294 \ub35c \uc911\uc694\ud55c \uc774\ub984\ud45c\ub294 \uc228\uae34\ub2e4.
       \uba40\ub9ac \uc788\ub294 AI \uc720\uc800 \uc774\ub984\uc740 \uc228\uae40.
-   3) \ub2e8\uacc4\ubcc4 \ud574\uae08: \ub3c4\ubc15(Lv.10) \u00b7 \ud604\uc0c1\uc218\ubc30(Lv.15) \u00b7 \ud22c\uc790\uc13c\ud130/\ubd80\ub3d9\uc0b0(Lv.20).
+   3) \ub2e8\uacc4\ubcc4 \ud574\uae08: \ud604\uc0c1\uc218\ubc30(Lv.15) \u00b7 \ud22c\uc790\uc13c\ud130/\ubd80\ub3d9\uc0b0(Lv.20).
    ============================================================ */
 
 /* ---------------- 1. notifications ---------------- */
@@ -11673,7 +11687,7 @@ function tagPriority(x, y, name, col, sub) {
   if (col === '#9fd8ff') return 85;                                   // party
   if (['#f3d68a', '#e2c8ff', '#bfeaff', '#bfe6ff', '#ff9a7a'].includes(col) && (name.startsWith?.('\u2192') || !sub)) return 70; // exits, portals, POIs
   if (col === '#fff1b8') return 60;                                   // NPCs
-  if (col === '#9fe8b0') return 15;                                   // AI users
+  if (col === AI_COL) return 15;                                      // AI users
   return 50;                                                           // monsters etc.
 }
 drawNameTag = function (x, y, name, col, sub) {
@@ -11717,7 +11731,6 @@ draw = function () {
 
 /* ---------------- 3. step-by-step unlocks ---------------- */
 const UNLOCKS = [
-  { lv: 10, kinds: ['gamble'], n: '\ud83c\udfb2 \uc8fc\ub9c9 \ub3c4\ubc15', d: '\uc8fc\ub9c9: \ud640\uc9dd \ub3c4\ubc15.' },
   { lv: 15, kinds: ['bounty'], n: '\ud83c\udfaf \ud604\uc0c1\uc218\ubc30', d: '\ud3ec\ub3c4\uccad \uac8c\uc2dc\ud310: \ud604\uc0c1\uc218\ubc30\ub85c \ud3ec\uc778\ud2b8 \ubaa8\uc73c\uae30.' },
   { lv: 20, kinds: ['invest', 'property'], menu: 'market', n: '\ud83c\udfee \uc0c1\ub2e8 \uc7a5\ubd80 \u00b7 \uc0c1\ub2e8 \ud589\uc218', d: 'O\ud0a4(\ub610\ub294 \ud83d\udcb9 \ubc84\ud2bc)\ub85c \uc0c1\ub2e8 \uc8fc\uad8c\uc744 \uc0ac\uace0\ud314\uace0, \uac01 \ub3c4\uc2dc \uc0c1\ub2e8 \ud589\uc218\uc5d0\uac8c \ucd9c\uc790\ud558\uac70\ub098 \ub545\u00b7\uac74\ubb3c\uc744 \uc0b4 \uc218 \uc788\uc2b5\ub2c8\ub2e4.' }
 ];
@@ -12371,7 +12384,7 @@ drawWorldMap = function (view) {
    \ubb34\uae30\uc0c1=\ubb34\uae30 \uac70\uce58\ub300\u00b7\ubc29\ud328, \ubc29\uc5b4\uad6c=\uac11\uc637 \ub9c8\ub124\ud0b9\u00b7\ud22c\uad6c, \uc7a5\uc2e0\uad6c=\ub178\ub9ac\uac1c\u00b7\ubcf4\uc11d\ud568,
    \uc57d\ubc29=\uc57d\ucd08 \ub2e4\ubc1c\u00b7\uc57d\uc7a5\u00b7\ud56d\uc544\ub9ac, \uc7a1\ud654=\uc300\uac00\ub9c8\u00b7\uada4\uc9dd, \ub300\uc7a5\uac04=\ud654\ub355\u00b7\ubaa8\ub8e8\u00b7\uc5f0\uae30,
    \uc8fc\ub9c9=\uc8fc\uae30(\u9152\u65d7)\u00b7\uc7a5\ub3c5, \uc5ed\ucc38=\ub9d0\ub69d\u00b7\ub9d0, \ubcf5\ub355\ubc29=\ubc29(\u699c), \ud22c\uc790\uc18c=\uc5fd\uc804 \uac04\ud310\u00b7\uc8fc\ud310,
-   \ub3c4\ubc15=\uc8fc\uc0ac\uc704 \uac04\ud310\u00b7\ud64d\ub4f1, \uba85\ud488=\ube44\ub2e8 \ud718\uc7a5\u00b7\uae08\uc7a5\uc2dd, \uc77c\ubcf8=\ub178\ub80c\u00b7\ucd08\ub871.
+   \uc774\uc57c\uae30\uafbc=\ucc45 \uac04\ud310\u00b7\ud64d\ub4f1, \uba85\ud488=\ube44\ub2e8 \ud718\uc7a5\u00b7\uae08\uc7a5\uc2dd, \uc77c\ubcf8=\ub178\ub80c\u00b7\ucd08\ub871.
    \ub3c4\uc2dc \uc0c9: \uc11c\uc6b8 \ub2e8\uccad, \ubd80\uc0b0\u00b7\uc778\ucc9c \uadf8\ubb3c, \ub300\uad6c\u00b7\uc6b8\uc0b0 \uc1e0\u00b7\uadf8\uc744\uc74c, \uad11\uc8fc \ub300\ubc1c,
    \uc81c\uc8fc \uac10\uade4 \uad11\uc8fc\ub9ac.
    ============================================================ */
@@ -12420,7 +12433,7 @@ buildHouse = function (p) {
       case 'smith': O(x, y, 4, 2, '#8a929a'); P(x + 2, y + 2, 1, 3, '#8a6a45'); break;
       case 'tavern': O(x + 1, y, 3, 5, '#b8864a'); P(x + 1, y + 1, 3, 1, '#6b4526'); break;
       case 'invest': O(x, y, 5, 5, '#e8b83a'); P(x + 2, y + 2, 1, 1, '#3a2a1a'); break;
-      case 'gamble': O(x, y, 5, 5, '#efe6d0'); P(x + 1, y + 1, 1, 1, '#c8352f'); P(x + 3, y + 3, 1, 1, '#141414'); break;
+      case 'tale': O(x, y + 1, 5, 4, '#efe6d0'); P(x + 2, y + 1, 1, 4, '#c9b98f'); break;
       case 'station': O(x, y + 1, 5, 3, '#8a5a32'); P(x + 4, y, 1, 2, '#8a5a32'); break;
       default: O(x + 1, y + 1, 3, 3, d.accent || '#d6a53d');
     }
@@ -12482,9 +12495,9 @@ buildHouse = function (p) {
       P(W / 2 + 13, by + 2, 1, 4, '#6b4526'); O(W / 2 + 11, by + 6, 6, 6, '#e8b83a'); P(W / 2 + 13, by + 8, 2, 2, '#3a2a1a');
       win(L); O(L + 2, by + 11, 8, 4, '#6b4526'); for (let x = 0; x < 4; x++) P(L + 3 + x * 2, by + 12, 1, 2, '#efe6d0');
       break;
-    case 'gamble':
+    case 'tale':
       for (const x of [W / 2 - 13, W / 2 + 10]) { O(x, by + 5, 4, 5, '#d8452f'); P(x + 1, by + 6, 2, 1, '#ffd24a'); }
-      O(8 + 3, by + 10, 6, 6, '#efe6d0'); P(12, by + 11, 1, 1, '#c8352f'); P(14, by + 13, 1, 1, '#141414'); P(12, by + 14, 1, 1, '#141414');
+      O(8 + 3, by + 11, 7, 5, '#efe6d0'); P(14, by + 11, 1, 5, '#c9b98f');
       break;
     case 'chief':
       for (const x of [3, W - 6]) { P(x + 1, by - 6, 1, bodyH + 4, '#6b4526'); O(x + 2, by - 5, 5, 8, '#2a5a9a'); P(x + 3, by - 3, 3, 3, '#e8b83a'); }
@@ -19861,11 +19874,11 @@ enhanceCost = function (it) {
    98d_gfx352 (v352): \uc9d1 \uc8fc\uc778\uc740 \uc9d1 \uc55e(\ub0a8\ucabd)\uc5d0, \uac00\uac8c \uc8fc\uc778\uc740 \uac00\uac8c \uc548 \ub9e4\ub300 \ub4a4\uc5d0 \uc120\ub2e4
    \u00b7 \uc0c8 \uc9d1 \uadf8\ub9bc\uc740 \ubb38\uc774 \ub298 \ub0a8\ucabd\uc5d0 \uadf8\ub824\uc9c4\ub2e4 \u2192 \ubd81\ucabd \ubb38 \uc55e\uc5d0 \uc11c \uc788\ub358 \uc8fc\uc778\ub4e4\ub3c4 \ub0a8\ucabd \ubb38 \uc55e\uc73c\ub85c \uc62e\uae34\ub2e4
      (\uadf8\ub300\ub85c \ub450\uba74 \ub192\uc544\uc9c4 \uc9c0\ubd95\uc5d0 \uac00\ub824 \uac00\uc2b4\uae4c\uc9c0 \uc548 \ubcf4\uc778\ub2e4)
-   \u00b7 \uac00\uac8c(\uc0c1\uc810\u00b7\ub300\uc7a5\uac04\u00b7\uc8fc\ub9c9\u00b7\uba85\ud488\u00b7\ub3c4\ubc15\u00b7\uce58\ub8cc)\ub294 \ubb38 \uc548\ucabd\uc5d0 \uc138\uc6b0\uace0 \uc55e\uc5d0 \ub9e4\ub300\ub97c \uadf8\ub9b0\ub2e4
+   \u00b7 \uac00\uac8c(\uc0c1\uc810\u00b7\ub300\uc7a5\uac04\u00b7\uc8fc\ub9c9\u00b7\uba85\ud488\u00b7\uc774\uc57c\uae30\uafbc\u00b7\uce58\ub8cc)\ub294 \ubb38 \uc548\ucabd\uc5d0 \uc138\uc6b0\uace0 \uc55e\uc5d0 \ub9e4\ub300\ub97c \uadf8\ub9b0\ub2e4
    \u00b7 \ubb38 \uc55e\uc744 \uac00\ub9ac\ub294 \ub098\ubb34\ub294 \uce58\uc6b4\ub2e4. \ub0a8\ucabd \ubb38 \uc55e \uce78\uc774 \ubb3c\u00b7\ubcbd\uc774\uba74 \uc6d0\ub798 \uc790\ub9ac \uadf8\ub300\ub85c
    \u00b7 \uc704\uce58\ub9cc \ubc14\ub010\ub2e4 \u2014 \ub9d0 \uac78\uae30 \uac70\ub9ac(70)\u00b7\uc0c1\uc810 \ub0b4\uc6a9\uc740 \uadf8\ub300\ub85c
    ============================================================ */
-const SHOP_KINDS352 = ['shop', 'smith', 'tavern', 'premium', 'gamble', 'healer', 'trade'];
+const SHOP_KINDS352 = ['shop', 'smith', 'tavern', 'premium', 'tale', 'healer', 'trade'];
 const FRONT_GREEN352 = ['tree', 'pine', 'sakura', 'snowPine', 'tangerine', 'maple', 'ginkgo', 'willow', 'bamboo', 'cedar'];
 const isHouse352 = pr => pr.type === 'hanok' || pr.type === 'jhouse' || pr.type === 'jejuHouse';
 /* \ub9c8\uc744\uc744 \ub9cc\ub4e0 \uc9c1\ud6c4 (getMap): \uc8fc\uc778 \uc788\ub294 \uc9d1\uc758 \ub0a8\ucabd \ubb38 \uc55e\uc744 \uc815\ub9ac\ud558\uace0, \uc8fc\uc778\uc774 \uc124 \uc790\ub9ac\ub97c \uadf8 \uc55e \uce78\uc73c\ub85c \uc62e\uae34\ub2e4
@@ -21553,7 +21566,7 @@ doInteract = function () {
 function hunterTitle(h) { return `${h.name} \u00b7 Lv.${h.lv} ${JOBS[h.job].ranks[h.rank]}`; }
 function hunterOpen(h) {
   const face = qFaceURL({ id: 'hunter_' + h.job + h.rank + h.hue, look: jobLook(h.job, h.rank, { hair: h.hue }) });
-  let hh = `<div class="tr-who">${face ? `<img class="bang-face" src="${face}" alt="">` : ''}<div><b>${esc(h.name)}</b><span>Lv.${h.lv} ${esc(JOBS[h.job].ranks[h.rank])} \u00b7 \uc0ac\ub0e5 \uc911</span></div></div>`;
+  let hh = `<div class="tr-who">${face ? `<img class="bang-face" src="${face}" alt="">` : ''}<div>${aiB(h.name)}<span>Lv.${h.lv} ${esc(JOBS[h.job].ranks[h.rank])} \u00b7 \uc0ac\ub0e5 \uc911</span></div></div>`;
   hh += `<div class="say">${esc(h.traded ? '\uc544\uae4c \uac70\ub798 \uac10\uc0ac\ud588\uc2b5\ub2c8\ub2e4!' : '\ub124, \ubb34\uc2a8 \uc77c\uc774\uc138\uc694?')}</div>`;
   hh += `<div class="btn2"><button class="btn big gold" data-a="htTrade"${h.traded ? ' disabled' : ''}>\uac70\ub798 \uccad\ud558\uae30</button><button class="btn big ghost" data-a="htHello">\uc778\uc0ac\ud558\uae30</button></div>`;
   openModal('\ub2e4\ub978 \ubaa8\ud5d8\uac00', hh, { hunter: h }); Sfx.click();
@@ -21589,7 +21602,7 @@ function tradeHTML(h, o, msg) {
     note = `\uc0c1\uc810\uac00 ${fmt(o.shop)}\ub0e5 \u2014 ${fmt(o.price - o.shop)}\ub0e5 \uc774\ub4dd`;
   }
   const lack = o.kind === 'sell' && p.gold < o.price;
-  let hh = `<div class="tr-who"><div><b>${esc(h.name)}</b><span>Lv.${h.lv} ${esc(JOBS[h.job].ranks[h.rank])}</span></div></div><div class="say">${esc(o.say)}</div>`;
+  let hh = `<div class="tr-who"><div>${aiB(h.name)}<span>Lv.${h.lv} ${esc(JOBS[h.job].ranks[h.rank])}</span></div></div><div class="say">${esc(o.say)}</div>`;
   hh += `<div class="tr-x"><div class="tr-col"><div class="tr-h">\ubc1b\ub294 \uac83</div>${theirs}</div><i class="tr-ar"></i><div class="tr-col"><div class="tr-h">\uc8fc\ub294 \uac83</div>${mine}</div></div>`;
   hh += `<div class="muted" style="margin:8px 2px 10px">${note}${lack ? ` \u00b7 <b style="color:#ff9a8a">\uae08\uc804\uc774 \ubaa8\uc790\ub78d\ub2c8\ub2e4</b>` : ''}</div>`;
   if (msg) hh += `<div class="muted" style="margin:0 2px 10px;color:#ff9a8a">${esc(msg)}</div>`;
@@ -21641,7 +21654,7 @@ function hunterReqShow(h) {
     });
   }
   h.asking = 0; Hunters.req = { h, until: G.time + HUNTER_CFG.REQ_LIFE };
-  el.innerHTML = `<div class="treq-t"><b>${esc(h.name)}</b>\ub2d8\uc774 \uac70\ub798\ub97c \uc694\uccad\ud588\uc2b5\ub2c8\ub2e4</div><div class="treq-b"><button class="btn gold" data-t="ok">\uc218\ub77d</button><button class="btn ghost" data-t="no">\uac70\uc808</button></div><i class="treq-l" style="animation-duration:${HUNTER_CFG.REQ_LIFE}s"></i>`;
+  el.innerHTML = `<div class="treq-t">${aiB(h.name)}\ub2d8\uc774 \uac70\ub798\ub97c \uc694\uccad\ud588\uc2b5\ub2c8\ub2e4</div><div class="treq-b"><button class="btn gold" data-t="ok">\uc218\ub77d</button><button class="btn ghost" data-t="no">\uac70\uc808</button></div><i class="treq-l" style="animation-duration:${HUNTER_CFG.REQ_LIFE}s"></i>`;
   el.hidden = false; hunterSay(h, '\uac70\ub798 \uac00\ub2a5\ud558\uc138\uc694?', 5); try { Sfx.pickup(); } catch (e) { }
   chat('', `${h.name}\ub2d8\uc758 \uac70\ub798 \uc694\uccad`, true);
 }
@@ -26229,7 +26242,7 @@ function b408Key(p) {
       smith: 'jSmith', tavern: 'jTea', healer: 'jInn', shukuba: 'jInn', station: 'jInn', trade: 'jKura', invest: 'jKura', property: 'jKura', boat: 'hDock', bounty: 'jMachiya', guide: 'jMachiya', chain: 'jMachiya' })[kind] || ['jMachiya', 'jKura', 'jMachiya'][v % 3];
   }
   const K = { chief: 'kChief', 'shop:weapon': 'kWeapon', 'shop:armor': 'kArmor', 'shop:gear': 'kArmor', 'shop:accessory': 'kAcc', 'shop:potion': 'kPotion', 'shop:general': 'kGeneral', shop: 'kPremium', premium: 'kPremium',
-    smith: 'kSmith', invest: 'kInvest', property: 'kInvest', gamble: 'kTavern', tavern: 'kTavern', station: 'kStation', guide: 'kGwana', healer: 'kInn', bounty: 'kBounty', sealed: 'kGate', chain: 'kGiwa', camp: 'kChoga',
+    smith: 'kSmith', invest: 'kInvest', property: 'kInvest', tale: 'kTavern', tavern: 'kTavern', station: 'kStation', guide: 'kGwana', healer: 'kInn', bounty: 'kBounty', sealed: 'kGate', chain: 'kGiwa', camp: 'kChoga',
     boat: 'hDock', trade: coast ? 'hWarehouse' : 'kStore' };
   return K[kind] || (snow ? 'hSnow' : coast && !n && v === 2 ? 'hFish' : ['kChoga', 'kGiwa', 'kStore'][v % 3]);
 }
@@ -54439,7 +54452,7 @@ window.MH641 = { on: true, img: {}, loading: {}, fr: {} };
 
 /* ============================================================
    98zzzzzzz_zzzz_zf_npc641 (\uc2dc\ud5d8\ud310 \u00b7 v641): \uac19\uc740 \uadf8\ub9bc\uc744 \ub098\ub220 \uc4f0\ub358 \uc7a5\uc0ac\uafbc\ub4e4\uc5d0\uac8c \uc81c \uc637 \u00b7 \uba38\ub9ac\uc0c9
-   \u00b7 \ubb34\uae30\uc0c1 \u00b7 \ubc29\uc5b4\uad6c\uc0c1 \u00b7 \uc7a5\uc2e0\uad6c\uc0c1 \u00b7 \uba85\ud488\uc0c1 (\uc544\ub099 \uc0c1\uc778 \uadf8\ub9bc) / \uc57d\ubc29 \u00b7 \uc7a1\ud654\uc0c1 \u00b7 \ud22c\uc790\uc18c \u00b7 \ub180\uc774\ud310 \u00b7 \uac1d\uc8fc \u00b7 \uc7a5\ube44\uc0c1 \u2026 (\uc0ac\ub0b4 \uc0c1\uc778 \uadf8\ub9bc)
+   \u00b7 \ubb34\uae30\uc0c1 \u00b7 \ubc29\uc5b4\uad6c\uc0c1 \u00b7 \uc7a5\uc2e0\uad6c\uc0c1 \u00b7 \uba85\ud488\uc0c1 (\uc544\ub099 \uc0c1\uc778 \uadf8\ub9bc) / \uc57d\ubc29 \u00b7 \uc7a1\ud654\uc0c1 \u00b7 \ud22c\uc790\uc18c \u00b7 \uc774\uc57c\uae30\uafbc \u00b7 \uac1d\uc8fc \u00b7 \uc7a5\ube44\uc0c1 \u2026 (\uc0ac\ub0b4 \uc0c1\uc778 \uadf8\ub9bc)
    \u00b7 \uadf8\ub9bc \ubaa8\uc591\uc740 \uadf8\ub300\ub85c \ub450\uace0 \uc800\uace0\ub9ac \u00b7 \uce58\ub9c8 \u00b7 \uba38\ub9ac\uc0c9\ub9cc \uc0ac\ub78c\ub9c8\ub2e4 \ub2e4\ub974\uac8c \ubb3c\ub4e4\uc778\ub2e4 \u2014 \uc11c\uae30 \u00b7 \uc228\uc26c\uae30 \u00b7 \uc190\uc9d3 \u00b7 \uc606\ubaa8\uc2b5 \ubaa8\ub450
    \u00b7 \ube44\uad50: npc641Test(false)
    ============================================================ */
@@ -54458,7 +54471,7 @@ window.NPC641 = {
     potionM: [[130, .8, 1]],
     generalM: [[28, .75, 1.1]],
     investM: [[350, .75, 1], null, [140, 140, 150]],
-    gambleM: [[275, .5, .7]],
+    taleM: [[275, .5, .7]],
     tradeK: [[42, .8, 1.3]],
     gearM: [[0, 0, .9]],
     gs_m: [[185, .7, 1]],
@@ -56477,7 +56490,7 @@ window.TONE659 = { on: true }; window.TONE708 = true;
     }
     if (typeof AI_CHATS !== 'undefined') {
       AI_CHATS.length = 0;
-      AI_CHATS.push('\u314e\u3147', '\u314b\u314b\u314b\u314b', '\ub179\uac01\uc655 \uc5b4\ub514\uc11c \uc7a1\uc544\uc694?', '\ud30c\ud2f0 \u3131?', '\ubb3c\uc57d \ub0a8\ub294\ubd84', '\uc544 \ub610 \uc8fd\uc74c', '\uac15\ud654 +7\uc5d0\uc11c \ud130\uc9d0 \u3160', '\ub809 \uac78\ub9ac\ub124', '\ub2d8\ub4e4 \uba87\ub819\uc784', '\uc124\ub791\uad74 \uac19\uc774\uac00\uc2e4\ubd84', '\uc801\uc544\uc655 \u3148\u3134\uc544\ud514', '\ud751\ud638\uc554\uad74 \ub4dc\ub78d \uad6c\ub9bc', '\uc8fc\ubaa8\ud55c\ud14c \ub3d9\ub8cc \ubf51\uc74c', '\ub3c8 \uc5c6\ub2e4 \u3160\u3160', '\ubc29\uae08 \uc804\uc124 \uba39\uc74c \u3137\u3137', '\ub300\uad6c \ub300\uc7a5\uac04 \uac10', '\uc774 \uac80 \ud314\uc544\uc694 \ucabd\uc9c0', '\uc790\ub3d9\uc0ac\ub0e5 \ucf1c\ub193\uace0 \ubc25\uba39\uc74c', '\ubd80\uc0b0 \ubc30 \uc5b4\ub514\uc11c \ud0c0\uc694', '\ub291\ub300\uace0\uc6d0 \ubab9 \ub9ce\ub124', '\uc624\ub298 \uc6b0\ub450\uba38\ub9ac \ub204\uad6c\uc784', '\ud654\uadc0\uad74 \uae38 \ud5f7\uac08\ub9bc', '\ucd94\uc2ec\uafbc\ud55c\ud14c \ud138\ub9bc \u314b\u314b', '\ucc44\uadc0 \uc7a1\uc740 \uc0ac\ub78c \uc788\uc74c?', '\uc804\ub2f9\ud3ec\uc5d0 \uce7c \ub9e1\uae40', '\uac1d\uc8fc \uc2dc\uc138 \uc62c\ub790\ub124', '\u3131\u3131', '\uac10\uc0ac\uc694', '\uad7f', '\uc7a0\uae50 \uc7a0\uc218', '\ud1f4\uadfc\ud568 \u3142\u3142', '\uc624\ub298\uc740 \uc5ec\uae30\uae4c\uc9c0', '\uc81c\uc8fc \uade4 \ub9db\uc788\ub300\uc11c \uc634');
+      AI_CHATS.push('\u314e\u3147', '\u314b\u314b\u314b\u314b', '\ub179\uac01\uc655 \uc5b4\ub514\uc11c \uc7a1\uc544\uc694?', '\ud30c\ud2f0 \u3131?', '\ubb3c\uc57d \ub0a8\ub294\ubd84', '\uc544 \ub610 \uc8fd\uc74c', '\uac15\ud654 +7\uc5d0\uc11c \ud130\uc9d0 \u3160', '\ub809 \uac78\ub9ac\ub124', '\ub2d8\ub4e4 \uba87\ub819\uc784', '\uc124\ub791\uad74 \uac19\uc774\uac00\uc2e4\ubd84', '\uc801\uc544\uc655 \ub108\ubb34 \uc544\ud514', '\ud751\ud638\uc554\uad74 \ub4dc\ub78d \uad6c\ub9bc', '\uc8fc\ubaa8\ud55c\ud14c \ub3d9\ub8cc \ubf51\uc74c', '\ub3c8 \uc5c6\ub2e4 \u3160\u3160', '\ubc29\uae08 \uc804\uc124 \uba39\uc74c \u3137\u3137', '\ub300\uad6c \ub300\uc7a5\uac04 \uac10', '\uc774 \uac80 \ud314\uc544\uc694 \ucabd\uc9c0', '\uc790\ub3d9\uc0ac\ub0e5 \ucf1c\ub193\uace0 \ubc25\uba39\uc74c', '\ubd80\uc0b0 \ubc30 \uc5b4\ub514\uc11c \ud0c0\uc694', '\ub291\ub300\uace0\uc6d0 \ubab9 \ub9ce\ub124', '\uc624\ub298 \uc6b0\ub450\uba38\ub9ac \ub204\uad6c\uc784', '\ud654\uadc0\uad74 \uae38 \ud5f7\uac08\ub9bc', '\ucd94\uc2ec\uafbc\ud55c\ud14c \ud138\ub9bc \u314b\u314b', '\ucc44\uadc0 \uc7a1\uc740 \uc0ac\ub78c \uc788\uc74c?', '\uc804\ub2f9\ud3ec\uc5d0 \uce7c \ub9e1\uae40', '\uac1d\uc8fc \uc2dc\uc138 \uc62c\ub790\ub124', '\u3131\u3131', '\uac10\uc0ac\uc694', '\uad7f', '\uc7a0\uae50 \uc7a0\uc218', '\ud1f4\uadfc\ud568 \u3142\u3142', '\uc624\ub298\uc740 \uc5ec\uae30\uae4c\uc9c0', '\uc81c\uc8fc \uade4 \ub9db\uc788\ub300\uc11c \uc634');
     }
   } catch (e) { }
   /* \u2464 \ubc8c\ub9b0 \uae00\uc790 \u00b7 \u2465 \ucc3d \uc5f4\ub838\uc744 \ub54c \ucabd\uc9c0 \uc54c\ub9bc */
@@ -89978,7 +89991,7 @@ window.POST1125 = { on: true };
 
 /* ============================================================
    98zzzzzzz_zzzz_zzw_z_z_z_r_t_t_m_home1126 (\uc2dc\ud5d8\ud310 \u00b7 v1126): \uc9d1 \ucc3d \u00b7 \ub09a\uc2dc \uafb8\ubbf8\uae30 \u2014 \uad11\uc6b0 \u300c\ud53d\uc140\ub7a9\uc774\uc6a9\ud574\uc11c \uac04\uc9c0\ub098\uace0 \uc9c4\uc9dc \uac8c\uc784\uac19\uc774 \uafb8\uba70\ubcf4\uc790\u300d(\ub3d9\ubb3c \u00b7 \ub09a\uc2dc \ucc3d)
-   \u2460 \uc9d1 \ucc3d \uc5ec\uc12f(\ubc2d \u00b7 \uac00\ucd95 \u00b7 \ubd80\uc5cc \u00b7 \uada4\uc9dd \u00b7 \uc9c4\uc5f4\uc7a5 \u00b7 \uc8fc\ubb38\uc11c) + \uc61b \ud2c0\uc774\ub358 \uc77c \ubcf4\ub294 NPC \ucc3d(\ud589\uc218 \u00b7 \uc5ed\ucc38 \u00b7 \uc0ac\ubc94 \u00b7 \uc804\ub2f9\ud3ec \u00b7 \ub180\uc774\ud310 \u00b7 \uc2dc\ud5d8 \uad00\ub9ac\uc778 \u00b7 \uc9d1\ud130 \ubc15\uc528) = \ubc18\ub2eb\uc774 \ud2c0
+   \u2460 \uc9d1 \ucc3d \uc5ec\uc12f(\ubc2d \u00b7 \uac00\ucd95 \u00b7 \ubd80\uc5cc \u00b7 \uada4\uc9dd \u00b7 \uc9c4\uc5f4\uc7a5 \u00b7 \uc8fc\ubb38\uc11c) + \uc61b \ud2c0\uc774\ub358 \uc77c \ubcf4\ub294 NPC \ucc3d(\ud589\uc218 \u00b7 \uc5ed\ucc38 \u00b7 \uc0ac\ubc94 \u00b7 \uc804\ub2f9\ud3ec \u00b7 \uc774\uc57c\uae30\uafbc \u00b7 \uc2dc\ud5d8 \uad00\ub9ac\uc778 \u00b7 \uc9d1\ud130 \ubc15\uc528) = \ubc18\ub2eb\uc774 \ud2c0
       (\ubb3c\uac74 \ub2e4\ub8e8\ub294 \ucc3d \uaddc\uce59 \u00b7 enhwin \uc758 mine \uc870\uac74\uc774 HOME1126.frame \uc744 \ubd04)
    \u2461 \uac00\ucd95 \ub3cc\ubcf4\uae30 \ub9e8 \uc704 = \uc6b0\ub9ac \ud310: PixelLab \uc6b0\ub9ac \ubc30\uacbd(248\u00d776) \uc704\uc5d0 \ub0b4 \uac00\ucd95\uc774 \uc2e4\uc81c \uadf8\ub9bc(\ub9c8\ub2f9 \uadf8\ub9bc \ud310 a_*)\uc73c\ub85c \uac70\ub2d0\uace0 \uc27c
       \u00b7 \uc5ec\ubb3c\ud1b5 \uc704 \u300c\uc5ec\ubb3c n\u300d \ud328 \u00b7 \ube44\uba74 \ubd89\uc740 \u300c\uc5ec\ubb3c\ud1b5 \ube54\u300d \u00b7 \uc6b0\ub9ac \uce78 \uc218 \u00b7 \ubc8c\ud1b5 \uc788\uc73c\uba74 \ubc8c\ud1b5 \u00b7 \ubc24\uc774\uba74 \ud478\ub978 \ubc24\ube5b
@@ -89989,8 +90002,8 @@ window.POST1125 = { on: true };
 window.HOME1126 = { on: true };
 {
   const K = window.HOME1126, K3 = window.HOME663, K6 = window.HOME666, IMG = window.UI1125_IMG || {}, HI = window.HOME663_IMG || {}, HM = window.HOME663_M || {};
-  /* \u2460 \ubc18\ub2eb\uc774 \ud2c0: \uc9d1 \ucc3d \uc5ec\uc12f + \uc61b \ud2c0\uc774\ub358 \uc77c \ubcf4\ub294 NPC \ucc3d(\ud589\uc218 \u00b7 \uc5ed\ucc38 \u00b7 \uc0ac\ubc94 \u00b7 \uc804\ub2f9\ud3ec \u00b7 \ub180\uc774\ud310 \u00b7 \uc2dc\ud5d8 \uad00\ub9ac\uc778 \u00b7 \uc9d1\ud130 \ubc15\uc528) */
-  K.NPCK = new Set(['invest', 'station', 'dojo516', 'pawn', 'gamble', 'testgift', 'home663']);
+  /* \u2460 \ubc18\ub2eb\uc774 \ud2c0: \uc9d1 \ucc3d \uc5ec\uc12f + \uc61b \ud2c0\uc774\ub358 \uc77c \ubcf4\ub294 NPC \ucc3d(\ud589\uc218 \u00b7 \uc5ed\ucc38 \u00b7 \uc0ac\ubc94 \u00b7 \uc804\ub2f9\ud3ec \u00b7 \uc774\uc57c\uae30\uafbc \u00b7 \uc2dc\ud5d8 \uad00\ub9ac\uc778 \u00b7 \uc9d1\ud130 \ubc15\uc528) */
+  K.NPCK = new Set(['invest', 'station', 'dojo516', 'pawn', 'tale', 'testgift', 'home663']);
   K.frame = ctx => !!(K.on && ctx && ((ctx.home666 && !ctx.npc) || (ctx.npc && ctx.npc.def && K.NPCK.has(ctx.npc.def.kind))));
   const pic = src => { if (!src) return null; const i = new Image(); i.src = src; return i; };
   const ok = i => i && i.complete && i.naturalWidth > 0;
