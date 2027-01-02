@@ -1,0 +1,62 @@
+round:none!important;border-style:solid!important;border-color:transparent!important;border-width:7px 46px 7px 46px!important;border-image:url(${c.hdr}) 7 46 fill / 7px 46px round!important;padding:2px 4px!important;color:#f6e7c4!important;-webkit-text-fill-color:#f6e7c4!important;text-shadow:0 1px 0 #0d0c1c,0 0 3px #0d0c1c!important;text-align:center!important;justify-content:center!important;box-shadow:0 2px 1px rgba(40,25,10,.3)!important;position:relative!important;z-index:0!important}
+ ${n} .wb :is(details.f734,details.set643)>summary::after{content:""!important;display:block!important;position:absolute!important;left:10%!important;right:10%!important;top:-3px!important;bottom:-3px!important;width:auto!important;height:auto!important;margin:0!important;transform:none!important;background:radial-gradient(ellipse at center,rgba(14,13,32,.94) 28%,rgba(14,13,32,.72) 48%,rgba(14,13,32,0) 70%)!important;z-index:-1!important;pointer-events:none}
+}
+/* \ub2e8\ucd94: \ud55c\uc9c0 \ub2e8\ucd94(\ucabd\ube5b \ud14c) / \uace0\ub974\ub294 \ub2e8\ucd94 = \ubd89\uc740 \uc63b\uce60 */
+html body #modal:is(.p9bk,.p9sc) .win #mBody .btn,html.uk64 body #modal:is(.p9bk,.p9sc) .win #mBody .sg-ft .btn,html body #modal:is(.p9bk,.p9sc) .win #mBody .btn[data-a=toggle]:not(.teal),html.uk64 body #modal:is(.p9bk,.p9sc) .win #mBody .tabs .tab,html body #modal:is(.p9bk,.p9sc) .win #mBody .tabs .tab,${B} .wb .fd736 button,${B} .wb .more775{font-size:12px!important;padding:0 2px!important;min-height:0!important;background:none!important;background-image:none!important;border-style:solid!important;border-color:transparent!important;border-width:6px 8px!important;border-image:url(${c.tab}) 7 fill / 7px stretch!important;box-shadow:0 2px 0 rgba(40,25,10,.3)!important;border-radius:0!important;color:#2a1a0e!important;-webkit-text-fill-color:#2a1a0e!important;text-shadow:none!important;font-weight:800!important}
+html body #modal:is(.p9bk,.p9sc) .win #mBody .btn.teal,html body #modal:is(.p9bk,.p9sc) .win #mBody .btn.gold,html.uk64 body #modal:is(.p9bk,.p9sc) .win #mBody .tabs .tab.on,html body #modal:is(.p9bk,.p9sc) .win #mBody .tabs .tab.on{background:none!important;border-style:solid!important;border-color:transparent!important;border-width:7px 9px!important;border-image:url(${c.btn}) 9 fill / 9px stretch!important;box-shadow:0 2px 0 rgba(40,25,10,.35)!important;color:#ffe2a0!important;-webkit-text-fill-color:#ffe2a0!important;text-shadow:0 1px 0 #3a0a06!important}
+html body #modal:is(.p9bk,.p9sc) .win #mBody .tabs .tab.on img{filter:none}
+${B} .wb .gorow767 .go767::after{background:none!important;border-style:solid;border-color:transparent;border-width:6px 8px;border-image:url(${c.btn}) 9 fill / 8px stretch;box-shadow:none!important;color:#ffe2a0!important;-webkit-text-fill-color:#ffe2a0!important;border-radius:0!important;padding:0 2px!important}
+/* \uce90\ub9ad\ud130: \ucd08\uc0c1 \uc561\uc790(\ud55c\uc9c0\uc5d0 \uadf8\ub9b0 \uc778\ubb3c) \u00b7 \ubb34\uc704 = \ubd89\uc740 \uc63b\uce60 \ud604\ud310 \u00b7 \ub124 \uce78 = \ub18b\uc1e0 \ubc1b\uce68 */
+${t} .wb .cs9-fig{background:none!important;border:0!important;box-shadow:0 2px 1px rgba(40,25,10,.3)!important;border-image:url(${c.port}) 18 fill / 18px stretch!important;height:130px}
+${t} .wb .cs9-fig::after{bottom:20px;background:rgba(60,35,15,.3)}
+${t} .wb .cs9-fig img{margin-bottom:19px;max-height:100px}
+${t} .wb .cs9-fig .rk9{display:none}
+${t} .wb .cs9 .ch627{background:none!important;border:0!important;border-style:solid!important;border-color:transparent!important;border-width:6px 40px!important;border-image:url(${c.plq}) 14 52 fill / 14px 52px stretch!important;box-shadow:0 2px 1px rgba(40,25,10,.35)!important;padding:4px 0 3px!important;justify-content:center}
+${t} .wb .cs9 .ch627 .next734{margin-left:0;flex-basis:100%;text-align:center}
+${t} .wb .cs9 .cards627>div{grid-template-columns:46px 1fr!important;padding:0 4px 0 0!important;min-height:46px}
+${t} .wb .cs9 .cards627>div .si9{width:46px!important;height:46px!important;padding:12px!important;border:0!important;background:none!important;box-shadow:none!important;border-image:url(${c.sock}) 23 fill / 23px!important;margin:-3px 0 -3px -4px}
+${t} .wb .statgrid>.stat{padding:0 4px 0 0!important;min-height:0!important}
+${t} .wb .statgrid>.stat .si9{width:28px!important;height:28px!important;padding:7px!important;border:0!important;background:none!important;border-image:url(${c.sq}) 10 fill / 10px!important;margin:-4px 2px -4px -4px}
+${t} .ch9{background:none!important;border-style:solid!important;border-color:transparent!important;border-width:5px 6px 5px 10px!important;border-image:url(${c.chip}) 5 6 5 10 fill / 5px 6px 5px 10px!important;padding:0 2px!important;line-height:1.35!important;color:#2a1a0e!important;-webkit-text-fill-color:#2a1a0e!important}
+${t} .ch9.lv{color:#8e2a1c!important;-webkit-text-fill-color:#8e2a1c!important}
+/* \ub3d9\ub8cc: \uadf8\ub9bc\uc790 \uce78 = \ub18b\uc1e0 \ubc1b\uce68 \u00b7 \uace0\ub978 \uce74\ub4dc = \ubd89\uc740 \ube5b */
+${t} .wb .pg791>.row{padding:0 2px 0 0!important}
+${t} .wb .pg791>.row .ic{background:none!important;border:0!important;box-shadow:none!important;border-image:url(${c.sq}) 10 fill / 10px!important;width:46px!important;height:44px!important;margin:-3px 0 -3px -3px}
+${t} .wb .pg791>.row.on{box-shadow:0 0 0 2px #b8402a,0 0 7px 2px rgba(200,70,40,.55)!important}
+${t} .wb .pf791 .lb{background:none!important;border-style:solid;border-color:transparent;border-width:5px 6px 5px 10px;border-image:url(${c.chip}) 5 6 5 10 fill / 5px 6px 5px 10px;color:#2a1a0e!important;-webkit-text-fill-color:#2a1a0e!important;padding:0 2px!important}
+${n} .pb9{height:9px;border:1px solid #2a1c12;background:#3a2a1c;box-shadow:inset 0 1px 0 rgba(0,0,0,.4),0 0 0 1px #b08a4a}
+${n} .pb9 b{background:linear-gradient(#e0b060,#a87a2a)}
+/* \uc0c1\ub2e8 \uc7a5\ubd80: \ub3c8 \ub760 = \ubd89\uc740 \uc63b\uce60 \ud604\ud310 \u00b7 \ub124 \uce78 \uadf8\ub9bc = \ub18b\uc1e0 \ubc1b\uce68 \u00b7 \ub531\uc9c0 = \ud55c\uc9c0 \uaf2c\ub9ac\ud45c */
+${t} .wb .lg7-top{background:none!important;border:0!important;border-style:solid!important;border-color:transparent!important;border-width:6px 44px!important;border-image:url(${c.plq}) 14 52 fill / 14px 52px stretch!important;box-shadow:0 2px 1px rgba(40,25,10,.35)!important;padding:2px 0!important}
+${t} .wb .lg7-top span{color:#f3d9b0!important;-webkit-text-fill-color:#f3d9b0!important}
+${t} .wb .lg7-grid>.lg7-btn{border-width:7px 9px!important;padding:0 2px 0 0!important;min-height:0!important;gap:8px!important}
+${t} .wb .lg7-btn .i{background:none!important;border:0!important;box-shadow:none!important;border-image:url(${c.sq}) 10 fill / 10px!important;width:46px!important;height:46px!important;margin:-3px 0 -3px -3px}
+${t} .wb .lg7-btn .i img{width:30px!important;height:30px!important}
+${t} .wb .lg7-btn[data-lk9]::after,${t} .wb .lg7-btn.next746::after{background:none!important;border-style:solid;border-color:transparent;border-width:4px 6px 4px 10px;border-image:url(${c.chip}) 5 6 5 10 fill / 4px 6px 4px 10px;color:#5a4a3a!important;padding:0 1px!important;right:2px!important;top:0!important}
+${t} .wb .lg7-btn.next746::after{color:#8e2a1c!important}
+/* \uc9c0\ub3c4: \uc9c0\ub3c4 \uadf8\ub9bc = \ucd08\uc0c1 \uc561\uc790 \ud14c */
+${B} .wb canvas{border-style:solid!important;border-color:transparent!important;border-width:16px!important;border-image:url(${c.port}) 18 fill / 16px!important;outline:0!important;box-shadow:0 2px 1px rgba(40,25,10,.35)!important}
+
+/* ==== 4\ucc28 (12/9 \u00b7 \u300c\ud30c\ub780\uc0c9\uc774 \ubcc4\ub85c \u00b7 \ub354 \uac04\uc9c0\ub098\uac8c \u00b7 \uc9c4\uc9dc \uc870\uc120 \uc2dc\ub300 \uac8c\uc784\uc5d0 \ubab0\uc785\u300d) \u2014 PixelLab UI ae9ea1b0 \uad81\uad90 \ubd80\ud488: \ub2e8\uccad \ub300\ub4e4\ubcf4 \ub760 \u00b7 \ud751\uce60 \ud604\ud310 + \uae30\uc640 \ucc98\ub9c8 \u00b7 \uc871\uc790 \u00b7 \ud751\uce60/\uc8fc\uce60 \ub18b\uc1e0 \ub2e8\ucd94 \u00b7 \ud751\uce60 \ud310 \u00b7 \uc5fd\uc804 \u00b7 \ud638\ud328 \u00b7 \ub9e4\ub4ed \uc904 ==== */
+${n} .sh9,${n} .wb :is(.cxh,.qsec,.h685),html body #modal:is(.p9bk,.p9sc) .win #mBody .fd736>b{border-width:5px 54px!important;border-image:url(${c.beam}) 8 54 fill / 8px 54px stretch!important;padding:1px 0!important;line-height:1.25!important;color:#ffe9b8!important;-webkit-text-fill-color:#ffe9b8!important;text-shadow:0 1px 0 #2a0604,0 0 3px #2a0604!important;min-height:17px}
+${n} .sh9::before,${n} .wb :is(.cxh,.qsec,.h685)::before,html body #modal:is(.p9bk,.p9sc) .win #mBody .fd736>b::before{display:none!important}
+${n} :is(.sh9,.cxh,.qsec,.h685) :is(.muted,small,span){color:#f3d0a0!important;-webkit-text-fill-color:#f3d0a0!important}
+@media (orientation:portrait){ ${n} .wb :is(details.f734,details.set643)>summary{border-width:8px 54px!important;border-image:url(${c.beam}) 8 54 fill / 8px 54px stretch!important;color:#ffe9b8!important;-webkit-text-fill-color:#ffe9b8!important;text-shadow:0 1px 0 #2a0604!important} ${n} .wb :is(details.f734,details.set643)>summary::after{display:none!important} }
+/* \uc81c\ubaa9 = \ud751\uce60 \uad81\uad90 \ud604\ud310(\uae08 \uae00\uc528) + \uae30\uc640 \ucc98\ub9c8 */
+${n} #mTitle{border-width:0 42px!important;border-image:url(${c.sign}) 23 42 fill / 23px 42px stretch!important;height:46px;line-height:46px!important;top:-30px;font-size:24px!important;color:#f3d27a!important;-webkit-text-fill-color:#f3d27a!important;text-shadow:0 1px 0 #000,0 0 5px rgba(243,210,122,.35)!important;padding:0 4px!important;overflow:visible!important}
+${n} #mTitle::before{content:"";position:absolute;left:-60px;right:-60px;top:-25px;height:41px;border-style:solid;border-color:transparent;border-width:0 44px;border-image:url(${c.roof}) 0 44 fill / 0 44px round;z-index:-1;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(20,10,5,.5))}
+${n} #mTitle .q627{border-color:#f3d27a!important;color:#f3d27a!important;-webkit-text-fill-color:#f3d27a!important;background:rgba(0,0,0,.3)!important}
+${B} #mTitle::before{display:none}
+/* 12/9 \ud760 \u2460 \uc9c0\ub3c4: \ud604\ud310\uc774 \uad6c\ub984 \ub760 \uc704\ub85c \uc090\uc838\ub098\uc640 \uac78\uce58\ub358 \uac83 \u2192 \ub760 \ub192\uc774(28px)\uc5d0 \ub9de\ucd98 \ud604\ud310\uc744 \ub760 \uc704\uc5d0 \uaf2d \ub9de\uac8c */
+${B} #mTitle{top:-27px!important;height:28px!important;line-height:28px!important;width:172px!important;justify-content:center!important;border:0!important;border-image:none!important;background:url(${c.signS}) 0 0 / 172px 28px no-repeat!important;image-rendering:pixelated;box-shadow:none!important;outline:0!important;font-size:19px!important;padding:0!important}   /* \uadf8\ub9bc \uc81c \ud06c\uae30 \uadf8\ub300\ub85c(\ub298\uc774\uba74 \uc774\uc74c \uc790\ub9ac\uc5d0 \uc138\ub85c \uc904) */
+${B} #mTitle .q627{transform:scale(.8)}
+/* 12/9 \ud760 \u2461 \uc7a5\ubd80 \ud310\uc774 \ucabd \uacbd\uacc4\uc5d0 \uac78\ub9ac\uba74: \uc55e\ucabd \ub05d\uc5d0 \uc544\ub798 \ud14c \u00b7 \ub4a4\ucabd \uba38\ub9ac\uc5d0 \uc704 \ud14c (\ud310 \uadf8\ub9bc \uc870\uac01 \uadf8\ub300\ub85c) */
+${n} .wb :is(details.set643[open],.statgrid){position:relative!important}
+${n} .wb :is(details.set643[open],.statgrid)::before{content:"";display:var(--e9tD,none);position:absolute;left:-11px;right:-11px;top:var(--e9t,0px);height:10px;box-sizing:border-box;border-style:solid;border-color:transparent;border-width:9px 11px 0;border-image:url(${c.row}) 11 11 0 fill / 9px 11px 0 stretch;z-index:4;pointer-events:none}
+${n} .wb :is(details.set643[open],.statgrid)::after{content:"";display:var(--e9bD,none);position:absolute;left:-11px;right:-11px;top:var(--e9b,0px);height:11px;box-sizing:border-box;border-style:solid;border-color:transparent;border-width:0 11px 9px;border-image:url(${c.row}) 0 11 11 fill / 0 11px 9px stretch;z-index:4;pointer-events:none}
+@media (orientation:landscape){ ${t}{margin-top:26px!important;height:min(358px,calc(100vh - 32px))!important} }
+@media (orientation:portrait){ ${t}{margin-top:30px!important}
+ ${t} .wb .cs9-l{grid-template-columns:156px 1fr!important}
+ ${t} .wb .cs9-fig{height:150px!important;width:110px}
+ ${t} .wb .cs9-fig img{max-height:96px!important}
+ ${t} .wb .cs9-fig .hp9{right:-40px!important;top:8px!

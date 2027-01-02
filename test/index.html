@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0f0b08"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" type="image/png" href="../icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="&#xb3d9;&#xbc29;&#xc804;&#xae30;"><title>&#xb3d9;&#xbc29;&#xc804;&#xae30;</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap"><style>:root{
+<html lang="ko"><head><link rel="preload" as="script" href="game.cd75841e05.js"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0f0b08"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" type="image/png" href="../icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="&#xb3d9;&#xbc29;&#xc804;&#xae30;"><title>&#xb3d9;&#xbc29;&#xc804;&#xae30;</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap" media="print" onload="this.media='all'"><style>:root{
   --ink:#f4ead2;--muted:#bba98a;--dim:#8a7b64;--gold:#d9b25f;--gold2:#f3d68a;--red:#b23a2e;--teal:#2f7a72;--blue:#3f86d8;
   --panel:rgba(26,19,14,.94);--panel2:rgba(40,29,21,.96);--line:#6a5236;--line2:#a7834a;
   --hp:#d8453a;--mp:#3f86d8;--xp:#e0b640;
@@ -490,7 +490,7 @@ img.pxs{width:34px;height:34px;image-rendering:pixelated;display:block;margin:0 
 .slot.g-comp .lk~.gb{right:15px}
 .cchips i.muted{font-style:normal;font-size:11px}
 /* v373: \c54c \b9bc \c740  \c5f4 \b9b0  \cc3d  \c704 \c5d0  \b72c \b2e4  \2014  \cc3d \c774  \c5f4 \b824  \c788 \c744  \b54c \b294  \b9e8  \c704  \b2e8 \cd94 \b97c  \ac00 \b9ac \c9c0  \c54a \ac8c  \d654 \ba74  \c544 \b798 \cabd \c5d0  */
-body:has(#modal:not([hidden])) #toasts{top:auto;bottom:max(18px,env(safe-area-inset-bottom,0px) + 10px);flex-direction:column-reverse}
+body:is(.mo9,#_[_]) #toasts{top:auto;bottom:max(18px,env(safe-area-inset-bottom,0px) + 10px);flex-direction:column-reverse}
 
 /* ============================================================
    v374 \bc29 (\699c ) \2014  \d55c \c9c0 \c5d0  \c4f4  \bc29 \bb38  \d55c  \c7a5  + \c778 \c8fc  \b3c4 \c7a5 
@@ -598,7 +598,7 @@ body.voyage #qfx,.bossfight #qfx{display:none}
 .qch.lock{opacity:.45}
 @media (prefers-reduced-motion:reduce){.stamp.hit,.qt-n,#qfx.on .qfx-seal{animation:none}}
 body.qfxon #toasts{top:calc(max(176px,27%) + 96px)}
-body.qfxon:has(#modal:not([hidden])) #toasts{top:auto}
+body.qfxon:is(.mo9,#_[_]) #toasts{top:auto}
 /* v374 \b2e4 \b978  \baa8 \d5d8 \ac00  \b7  \ac70 \b798  */
 .tr-who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
 .tr-who b{display:block;font:700 16px/1.3 var(--fs);color:var(--gold2)}
@@ -622,7 +622,7 @@ body.qfxon:has(#modal:not([hidden])) #toasts{top:auto}
 .treq-b{display:flex;gap:8px}.treq-b .btn{flex:1;padding:9px 0;font-size:13px}
 .treq-l{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform-origin:left;animation:treql linear forwards}
 @keyframes treql{to{transform:scaleX(0)}}
-body:has(#treq:not([hidden])) #toasts{top:calc(max(150px,25vh) + 104px)}
+body:is(.tq9,#_[_]) #toasts{top:calc(max(150px,25vh) + 104px)}
 body.voyage #treq{display:none}
 @media (max-height:520px){#qfx{top:22%}body.qfxon #toasts{top:calc(22% + 92px)}#treq{top:18%}}
 /* v376 \c0ac \b0e5 \d130 \c5d0 \c11c \b294  \cd94 \c801 \ae30 \b97c  \c605 \ac8c  */
@@ -870,9 +870,9 @@ img.pxg.ui{image-rendering:auto;width:1.3em;height:1.3em;vertical-align:-.3em;ma
   <div id="fade"></div>
   <div id="title">
     <h1>&#xb3d9;&#xbc29;&#xc804;&#xae30;</h1>
-    <div class="sub">v1776</div>
+    <div class="sub">v1780</div>
     <div class="box" id="titleBox"></div>
     <div class="hint" id="titleHint"></div>
   </div>
 </div>
-<script>function bf1374(){var s=document.querySelector("#boot799 .bs"),n=0,d=0,g=function(){if(!d){d=1;location.reload()}};try{n=+sessionStorage.getItem("bf1374")||0;sessionStorage.setItem("bf1374",n+1)}catch(e){}if(s)s.textContent="\uc778\ud130\ub137\uc774 \ub04a\uaca8 \ub2e4\uc2dc \ubc1b\ub294 \uc911";addEventListener("online",function(){setTimeout(g,400)});setTimeout(g,Math.min(20000,2500*(n+1)))}</script><script src="game.f51d36ee29.js" onerror="bf1374()"></script></body></html>
+<script>function bf1374(){var s=document.querySelector("#boot799 .bs"),n=0,d=0,g=function(){if(!d){d=1;location.reload()}};try{n=+sessionStorage.getItem("bf1374")||0;sessionStorage.setItem("bf1374",n+1)}catch(e){}if(s)s.textContent="\uc778\ud130\ub137\uc774 \ub04a\uaca8 \ub2e4\uc2dc \ubc1b\ub294 \uc911";addEventListener("online",function(){setTimeout(g,400)});setTimeout(g,Math.min(20000,2500*(n+1)))}</script><script src="game.cd75841e05.js" onerror="bf1374()"></script></body></html>
